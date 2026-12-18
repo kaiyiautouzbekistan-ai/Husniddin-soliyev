@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rassrochka kalkulyatori</title>
+<meta name="claude:search" content="A car installment (rassrochka) calculator for a dealer of Kaiyi, FAW and Wuling cars, in Uzbek and Russian. Pick a model and colour, choose the down payment and term, and see the monthly payment, yearly rate, overpayment and totals, with tables for every model and term. Dark green design with mint accents and cut-out car photos, like a dealer's credit calculator.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#05211a;--card:#0a2d22;--card2:#0d382b;--line:#ffffff17;--mint:#7fe3b8;--mint2:#5fd3a2;--ink:#eef6f1;--soft:#9dbdaf}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:radial-gradient(1200px 700px at 20% -10%,#0f4433,transparent 60%),var(--bg);color:var(--ink);font:16px/1.5 Montserrat,system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+h1,h2,h3{margin:0;line-height:1.05}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--mint);outline-offset:2px}
+.lab{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--soft);margin:22px 0 10px}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+nav{border-bottom:1px solid var(--line);background:#041a14cc;position:sticky;top:0;z-index:5;backdrop-filter:blur(8px)}
+@media(max-width:700px){nav{position:static}.phones{order:3;width:100%}}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:64px;flex-wrap:wrap;padding-block:8px}
+.logo{font-weight:900;font-size:22px;letter-spacing:.06em;color:var(--mint)}
+.phones{display:flex;gap:4px 18px;flex-wrap:wrap;font-size:13px;color:var(--soft)}
+.phones a{color:var(--ink);font-weight:700;text-decoration:none;margin-inline-start:6px}
+.lang{display:flex;gap:4px;border:1px solid var(--line);border-radius:999px;padding:4px}
+.lang button{border:0;background:none;padding:8px 14px;border-radius:999px;cursor:pointer;font-weight:700;color:var(--soft);min-height:40px}
+.lang button[aria-pressed=true]{background:var(--mint);color:#06231a}
+</style>
+<nav><div class="wrap">
+  <div class="logo" id="brand">AVTOKREDIT</div>
+  <div class="phones" id="phones"></div>
+  <div class="lang" role="group" aria-label="Til / Язык"><button data-lang="uz" aria-pressed="true">UZ</button><button data-lang="ru">RU</button></div>
+</div></nav>
+
+<style>
+.hero{position:relative;margin:28px 0 22px;padding:26px 28px}
+.hero::before,.hero::after,.hero i::before,.hero i::after{content:"";position:absolute;width:30px;height:30px;border:3px solid var(--mint2)}
+.hero::before{left:0;top:0;border-right:0;border-bottom:0}.hero::after{right:0;top:0;border-left:0;border-bottom:0}
+.hero i::before{left:0;bottom:0;border-right:0;border-top:0}.hero i::after{right:0;bottom:0;border-left:0;border-top:0}
+.chip{display:inline-block;background:var(--mint);color:#06231a;font-weight:800;font-size:13px;letter-spacing:.06em;text-transform:uppercase;padding:7px 14px;border-radius:999px}
+.hero h1{font-size:clamp(30px,5.4vw,50px);font-weight:900;text-transform:uppercase;margin:14px 0 8px;letter-spacing:.01em}
+.hero p{margin:0;color:var(--soft)}
+</style>
+<div class="wrap"><header class="hero"><i></i>
+  <span class="chip" data-i="chip">Bo'lib to'lash</span>
+  <h1 data-i="title">Rassrochka kalkulyatori</h1>
+  <p data-i="asof">Narxlar 17.12.2026 holatiga</p>
+</header></div>
+
+<style>
+.grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:22px;align-items:start}
+@media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}}
+.card{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:24px;padding:22px}
+.car{background:#fff;border-radius:18px;padding:16px 18px 0;color:#1b2420}.pic{aspect-ratio:16/9;display:grid;place-items:center}
+.car img{width:100%;height:100%;object-fit:contain}.car img[hidden]{display:none}
+.ph{display:grid;place-items:center;gap:10px;color:#7d8a84;font-weight:700;text-align:center}.ph svg{width:min(320px,70%);opacity:.35}.ph[hidden]{display:none}
+.nm{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:8px;padding:14px 0 16px;border-top:1px solid #e3e7e5}.sq{display:flex;gap:4px;flex:none}.sq i{width:14px;height:14px;border-radius:2px;border:1px solid #0002}
+.nm b{font-size:clamp(14px,1.8vw,17px);font-weight:600;text-transform:uppercase;letter-spacing:.02em}
+@media(max-width:600px){.car{aspect-ratio:4/3}.car img{max-height:62%;margin-bottom:16%}.nm b{font-size:17px}}
+.nm span{font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--mint)}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}
+.cols button{display:grid;gap:6px;padding:8px 8px 10px;border-radius:14px;border:2px solid transparent;background:#fff;color:#1b2420;cursor:pointer;text-align:left;font-size:12px;font-weight:700;text-transform:uppercase}.cols .th{aspect-ratio:16/10;display:grid;place-items:center;overflow:hidden}.cols .th img{width:100%;height:100%;object-fit:contain}.cols .th em{font-style:normal;font-size:11px;color:#8a958f;text-transform:none;font-weight:600}.cols .lb{display:flex;justify-content:space-between;align-items:center;gap:6px;border-top:1px solid #e3e7e5;padding-top:7px}
+.cols .lb i{width:12px;height:12px;border-radius:2px;border:1px solid #0002;flex:none}
+.cols button[aria-pressed=true]{border-color:var(--mint);box-shadow:0 0 0 2px var(--mint)}
+
+select{width:100%;min-height:54px;padding:0 44px 0 16px;border-radius:14px;border:1px solid var(--line);background:#041a14 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%237fe3b8' stroke-width='2' fill='none'/%3E%3C/svg%3E") no-repeat right 18px center;appearance:none;font-size:17px;font-weight:600;cursor:pointer}
+select option{background:#0a2d22}
+.prow{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-top:16px}
+.prow span{color:var(--soft)}.prow b{font-size:22px;font-weight:800}
+.spec{font-size:14px;color:var(--soft);margin-top:6px}.war{font-size:14px;color:#ffb4a8;margin-top:2px}
+.btns{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+.btns.t{grid-template-columns:repeat(5,minmax(0,1fr))}
+@media(max-width:520px){.btns{grid-template-columns:repeat(3,minmax(0,1fr))}.btns.t{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.btns button{min-height:52px;border-radius:14px;border:1px solid var(--line);background:#041a14;font-weight:800;font-size:17px;cursor:pointer;display:grid;place-items:center;line-height:1.1;padding:6px 0}
+.btns button small{font-size:12px;font-weight:600;color:var(--soft)}
+.btns button[aria-pressed=true]{background:var(--mint);color:#06231a;border-color:var(--mint)}
+.btns button[aria-pressed=true] small{color:#06231a}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin-top:12px}
+.fld label{display:block;font-size:13px;color:var(--soft);margin:0 0 6px 2px}
+.fld input{width:100%;min-height:52px;padding:0 16px;border-radius:14px;border:1px solid var(--line);background:#041a14;font-size:17px;font-weight:600}
+.hint{font-size:13px;color:var(--soft);margin:10px 0 0}
+</style>
+<main class="wrap grid">
+  <section class="card">
+    <div class="car"><div class="pic"><img id="carImg" alt=""><div class="ph" id="ph" hidden><svg viewBox="0 0 400 140" aria-hidden="true"><path d="M20 108 Q18 82 50 76 L100 70 Q130 40 175 36 L240 36 Q275 38 305 68 L352 78 Q378 86 378 108 Z" fill="none" stroke="#9aa6a0" stroke-width="6"/><circle cx="105" cy="110" r="22" fill="none" stroke="#9aa6a0" stroke-width="6"/><circle cx="300" cy="110" r="22" fill="none" stroke="#9aa6a0" stroke-width="6"/></svg><span id="phT"></span></div></div><div class="nm"><b id="carName"></b><span class="sq" id="carSq"></span></div><span id="carType" hidden></span></div>
+    <div class="cols" id="cols"></div>
+
+    <h2 class="lab" data-i="model">Model</h2>
+    <select id="mdl" aria-label="Model"></select>
+    <div class="prow"><span data-i="price">Narxi</span><b id="price"></b></div>
+    <div class="spec" id="spec"></div><div class="war" id="war"></div>
+
+    <h2 class="lab" data-i="down">Boshlang'ich to'lov</h2>
+    <div class="btns" id="dpBtns"></div>
+    <div class="two">
+      <div class="fld"><label for="dpPct" data-i="dpPct">To'lov, %</label><input id="dpPct" inputmode="decimal" autocomplete="off"></div>
+      <div class="fld"><label for="dpSum" data-i="dpSum">To'lov, so'm</label><input id="dpSum" inputmode="numeric" autocomplete="off"></div>
+    </div>
+
+    <h2 class="lab" data-i="term">Muddat, oy</h2>
+    <div class="btns t" id="terms"></div>
+    <p class="hint" data-i="termHint">Har bir muddat ostida yillik foiz stavkasi.</p>
+
+    <h2 class="lab" data-i="mgr">Menejer</h2>
+    <div class="two" style="margin-top:0">
+      <div class="fld"><label for="mname" data-i="mname">Ism familiya</label><input id="mname" autocomplete="off" data-ph="phName"></div>
+      <div class="fld"><label for="mtel" data-i="mtel">Telefon</label><input id="mtel" type="tel" autocomplete="off" placeholder="+998"></div>
+    </div>
+    <p class="hint" data-i="mgrHint">Bir marta yozing: shu qurilmada saqlanadi va mijozga yuboriladigan matnda chiqadi.</p>
+  </section>
+
+<style>
+.res{position:sticky;top:84px}
+@media(max-width:900px){.res{position:static}}
+.res .k{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--soft)}
+.big{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:6px 0 12px}
+.big b{font-size:clamp(38px,6vw,60px);font-weight:900;color:var(--mint);line-height:1}
+.big span{font-size:20px;font-weight:700;color:var(--soft)}
+.rchip{display:inline-block;background:#7fe3b826;color:var(--mint);font-weight:800;font-size:13px;letter-spacing:.06em;text-transform:uppercase;padding:7px 14px;border-radius:999px}
+dl{margin:18px 0 0}
+dl div{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-top:1px solid var(--line)}
+dt{color:var(--soft)}dd{margin:0;font-weight:800;text-align:end}
+dl div.hl dd{color:var(--mint)}
+.call{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:16px;padding:16px;border-radius:16px;background:#ffffff0a;border:1px solid var(--line)}
+.call span{color:var(--soft);font-size:14px}
+.call a{color:var(--mint);font-weight:900;font-size:20px;text-decoration:none}
+.cta{width:100%;min-height:54px;margin-top:14px;border:0;border-radius:14px;background:var(--mint);color:#06231a;font-weight:900;font-size:16px;cursor:pointer}
+.cta.o{background:transparent;color:var(--mint);border:1.5px solid var(--mint)}
+.note{font-size:13px;color:var(--soft);margin:12px 0 0}
+.mbar{display:none}@media(max-width:900px){.mbar{display:flex;position:fixed;left:12px;right:12px;bottom:12px;z-index:6;justify-content:space-between;align-items:center;gap:10px;padding:12px 18px;border-radius:16px;background:var(--mint);color:#06231a;font-weight:800;border:0;box-shadow:0 10px 30px #0008;cursor:pointer}.mbar b{font-size:20px}body{padding-bottom:84px}}
+.st{min-height:20px;font-size:14px;color:var(--mint);text-align:center;margin-top:8px}
+</style>
+  <aside class="card res" aria-live="polite">
+    <div class="k" data-i="monthly">Oylik to'lov</div>
+    <div class="big"><b id="mo">—</b><span id="cur">so'm</span></div>
+    <span class="rchip" id="rchip"></span>
+    <dl id="dl"></dl>
+    <div class="call"><span data-i="callL">Savollar bo'lsa qo'ng'iroq qiling</span><a id="callA" href="#"></a></div>
+    <button class="cta" id="copy" data-i="copy">Mijoz uchun matnni nusxalash</button>
+    <div class="st" id="st" role="status"></div>
+    <p class="note" data-i="disc">Hisob-kitob taxminiy. Yakuniy shartlar shartnomada belgilanadi.</p>
+  </aside>
+</main>
+
+<style>
+.sec{margin-top:26px}
+.sec h3{font-size:22px;font-weight:800;margin-bottom:4px}
+.sec p{color:var(--soft);margin:0 0 14px;font-size:14px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{padding:12px 10px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+th{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--soft)}
+tbody tr{cursor:pointer}tbody tr:hover td{background:#ffffff08}
+tr.on td{background:#7fe3b81f;color:var(--mint);font-weight:800}
+td small{display:block;font-size:12px;color:var(--soft);font-weight:500}
+.rt tbody tr{cursor:default}
+footer{margin:34px 0 0;border-top:1px solid var(--line);padding:22px 0 30px;color:var(--soft);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+</style>
+<div class="wrap">
+  <section class="card sec">
+    <h3 data-i="allT">Barcha modellar</h3>
+    <p id="allP"></p>
+    <div class="scroll"><table id="allT"></table></div>
+  </section>
+  <section class="card sec">
+    <h3 data-i="rateT">Foiz jadvali</h3>
+    <p data-i="rateP">Har bir muddat uchun yillik foiz va tanlangan model bo'yicha oylik to'lov.</p>
+    <div class="scroll"><table class="rt" id="rateT"></table></div>
+  </section>
+</div>
+<button class="mbar" id="mbar" type="button"><span data-i="monthly">Oylik to'lov</span><b id="mbarV"></b></button>
+<footer><div class="wrap"><span id="foot"></span><span id="footTel"></span></div></footer>
+
+<script>
+{
+const MODELS=[{"n": "Kaiyi X7 1.5 Turbo", "p": 274000000, "s": "1.5 Turbo, 156 ot kuchi", "w": "5 yil yoki 150 000 km", "t": "+998 55 588 75 55", "v": [["Qora", "Чёрный", "#151716", "x7_black"], ["Oq", "Белый", "#f4f4f2", "x7_white"], ["Kumush-kulrang", "Серебристо-серый", "#b9bcbf", "x7_silver"]], "k": "cross"}, {"n": "Kaiyi X7 1.6 Turbo", "p": 319500000, "s": "1.6 Turbo, 190 ot kuchi", "w": "5 yil yoki 150 000 km", "t": "+998 55 588 75 55", "v": [["Qora", "Чёрный", "#151716", "x7_black"], ["Oq", "Белый", "#f4f4f2", "x7_white"], ["Kumush-kulrang", "Серебристо-серый", "#b9bcbf", "x7_silver"]], "k": "cross"}, {"n": "Kaiyi X7 PHEV", "p": 336000000, "s": "110 PRO, 19.4 kWh, 1.5 Turbo", "w": "5 yil yoki 150 000 km; 8 yil yoki 150 000 km", "t": "+998 55 588 75 55", "v": [["Qora", "Чёрный", "#151716", "x7_black"], ["Oq", "Белый", "#f4f4f2", "x7_white"], ["Kumush-kulrang", "Серебристо-серый", "#b9bcbf", "x7_silver"]], "k": "cross"}, {"n": "Kaiyi X7 AWD", "p": 354000000, "s": "2.0 Turbo 4x4, 232 ot kuchi", "w": "5 yil yoki 150 000 km", "t": "+998 55 588 75 55", "v": [["Qora", "Чёрный", "#151716", "x7_black"], ["Oq", "Белый", "#f4f4f2", "x7_white"], ["Kumush-kulrang", "Серебристо-серый", "#b9bcbf", "x7_silver"]], "k": "cross"}, {"n": "FAW S04 EV PRO", "p": 254190000, "s": "61.47 kWh (LFP), CLTC 565 km, 166 ot kuchi", "w": "3 yil yoki 100 000 km; 8 yil yoki 120 000 km", "t": "+998 55 999 10 10", "v": [["Qora", "Чёрный", "#151716", "s04_black"], ["Oq", "Белый", "#f4f4f2", "s04_white"], ["Havorang", "Небесно-голубой", "#93bfe6", "s04_sky"]], "k": "cross"}, {"n": "FAW S04 EV MAX", "p": 270590000, "s": "61.47 kWh (LFP), CLTC 565 km, 166 ot kuchi", "w": "3 yil yoki 100 000 km; 8 yil yoki 150 000 km", "t": "+998 55 999 10 10", "v": [["Qora", "Чёрный", "#151716", "s04_black"], ["Oq", "Белый", "#f4f4f2", "s04_white"], ["Havorang", "Небесно-голубой", "#93bfe6", "s04_sky"]], "k": "cross"}, {"n": "FAW N09 PHEV", "p": 309990000, "s": "27.8 kWh (LFP), CLTC 240 km, 275 ot kuchi", "w": "6 yil yoki 150 000 km; 8 yil yoki 150 000 km", "t": "+998 55 999 10 10", "v": [["Qora", "Чёрный", "#151716", "n09_black"], ["Oq", "Белый", "#f4f4f2", "n09_white"], ["Yalpiz-kulrang", "Ментоловый серый", "#bcd3cd", "n09_menthol"]], "k": "sedan"}, {"n": "FAW N09 PRO EV", "p": 322390000, "s": "59.04 kWh (LFP), CLTC 565 km, 275 ot kuchi", "w": "6 yil yoki 150 000 km; 8 yil yoki 150 000 km", "t": "+998 55 999 10 10", "v": [["Qora", "Чёрный", "#151716", "n09_black"], ["Oq", "Белый", "#f4f4f2", "n09_white"], ["Yalpiz-kulrang", "Ментоловый серый", "#bcd3cd", "n09_menthol"]], "k": "sedan"}, {"n": "Wuling Starlight L", "p": 399900000, "s": "37.9 kWh (LFP), CLTC 565 km, 166 ot kuchi", "w": "3 yil yoki 100 000 km; 8 yil yoki 120 000 km", "t": "+998 55 999 10 10", "v": [["Qora", "Чёрный", "#151716", "wl_black"], ["Oq", "Белый", "#f4f4f2", "wl_white"], ["To'q yashil", "Тёмно-зелёный", "#1f4a3a", "wl_green"]], "k": "cross"}];
+const RATES={12:20.9,24:22.4,36:23.9,48:24.9,60:25.9};
+const DPS=[20,30,40,50,60,70];
+const T={
+uz:{chip:"Bo'lib to'lash",title:"Rassrochka kalkulyatori",asof:"Narxlar 17.12.2026 holatiga",model:"Model",price:"Narxi",down:"Boshlang'ich to'lov",dpPct:"To'lov, %",dpSum:"To'lov, so'm",term:"Muddat, oy",termHint:"Har bir muddat ostida yillik foiz stavkasi.",mgr:"Menejer",mname:"Ism familiya",mtel:"Telefon",phName:"Masalan, Aziz Karimov",mgrHint:"Bir marta yozing: shu qurilmada saqlanadi va mijozga yuboriladigan matnda chiqadi.",monthly:"Oylik to'lov",callL:"Savollar bo'lsa qo'ng'iroq qiling",copy:"Mijoz uchun matnni nusxalash",copied:"Matn nusxalandi",copyFail:"Nusxalab bo'lmadi",disc:"Hisob-kitob taxminiy. Yakuniy shartlar shartnomada belgilanadi.",allT:"Barcha modellar",allP:(d,t,r)=>`Tanlangan shart bilan: ${d}% · ${t} oy · ${r}%. Qatorni bossangiz, model tanlanadi.`,rateT:"Foiz jadvali",rateP:"Har bir muddat uchun yillik foiz va tanlangan model bo'yicha oylik to'lov.",cur:"so'm",mo:"oy",yr:"Yillik",war:"Kafolat",color:"Rang",noPh:"Bu rangdagi rasm tez orada",soon:"Rasm tez orada",
+ rows:["Narxi","Boshlang'ich to'lov","Qolgan summa","Muddat","Yillik foiz","Rassrochka bo'yicha jami","Ortiqcha to'lov","Mashina uchun jami"],th:["Model","Narxi","Boshlang'ich","Oylik to'lov","Ortiqcha"],rth:["Muddat","Yillik foiz","Oylik to'lov","Ortiqcha"],types:{cross:"Krossover",sedan:"Sedan"},foot:"Kaiyi · FAW · Wuling · Narxlar 17.12.2026 holatiga"},
+ru:{chip:"Рассрочка",title:"Калькулятор рассрочки",asof:"Цены на 17.12.2026",model:"Модель",price:"Цена",down:"Первоначальный взнос",dpPct:"Взнос, %",dpSum:"Взнос, сум",term:"Срок, мес.",termHint:"Под каждым сроком — годовая ставка.",mgr:"Менеджер",mname:"Имя и фамилия",mtel:"Телефон",phName:"Например, Азиз Каримов",mgrHint:"Заполните один раз: сохранится на этом устройстве и попадёт в текст для клиента.",monthly:"Ежемесячный платёж",callL:"Есть вопросы? Звоните",copy:"Скопировать текст для клиента",copied:"Текст скопирован",copyFail:"Не удалось скопировать",disc:"Расчёт приблизительный. Окончательные условия — в договоре.",allT:"Все модели",allP:(d,t,r)=>`При выбранных условиях: ${d}% · ${t} мес. · ${r}%. Нажмите на строку, чтобы выбрать модель.`,rateT:"Таблица ставок",rateP:"Годовая ставка для каждого срока и платёж по выбранной модели.",cur:"сум",mo:"мес.",yr:"Годовая",war:"Гарантия",color:"Цвет",noPh:"Фото этого цвета скоро",soon:"Фото скоро",
+ rows:["Цена","Первоначальный взнос","Остаток","Срок","Годовая ставка","Итого по рассрочке","Переплата","Итого за автомобиль"],th:["Модель","Цена","Взнос","Платёж в месяц","Переплата"],rth:["Срок","Ставка","Платёж в месяц","Переплата"],types:{cross:"Кроссовер",sedan:"Седан"},foot:"Kaiyi · FAW · Wuling · Цены на 17.12.2026"}};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const num=n=>Math.round(n).toLocaleString('ru-RU').replace(/\s/g,' ');
+const tl=t=>'tel:'+String(t).replace(/[^+\d]/g,'');
+const pay=(P,r,n)=>{const i=r/1200;return P<=0?0:i?P*i/(1-(1+i)**-n):P/n};
+const TERMS=Object.keys(RATES).map(Number);
+let S={lang:'uz',m:0,c:0,dp:30,t:36,mn:'',mp:''};
+try{Object.assign(S,JSON.parse(localStorage.getItem('rk-2'))||{})}catch(e){}
+const H=self.claude?.hot;
+const save=()=>{try{localStorage.setItem('rk-2',JSON.stringify(S))}catch(e){}};
+const L=()=>T[S.lang];
+const M=()=>MODELS[S.m]||MODELS[0];
+
+function phones(){const g={};for(const x of MODELS){const b=x.n.split(' ')[0];(g[x.t]=g[x.t]||[]);if(!g[x.t].includes(b))g[x.t].push(b)}
+ const e=Object.entries(g);$('phones').innerHTML=e.map(([t,bs])=>`<span>${esc(bs.join(', '))}:<a href="${esc(tl(t))}">${esc(t)}</a></span>`).join('');
+ $('footTel').textContent=e.map(([t,bs])=>bs.join(', ')+': '+t).join(' · ')}
+
+function i18n(){const l=L();document.documentElement.lang=S.lang;document.querySelectorAll('[data-i]').forEach(e=>{const v=l[e.dataset.i];if(typeof v==='string')e.textContent=v});
+ document.querySelectorAll('[data-ph]').forEach(e=>e.placeholder=l[e.dataset.ph]);
+ document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===S.lang));$('cur').textContent=l.cur;$('foot').textContent=l.foot;
+ $('mdl').innerHTML=MODELS.map((x,i)=>`<option value="${i}">${esc(x.n)}</option>`).join('');$('mdl').value=S.m}
+
+function render(){
+ const l=L(),m=M(),vs=m.v||[];if(!vs[S.c])S.c=0;
+ const v=vs[S.c];const P=m.p;S.dp=Math.min(Math.max(+S.dp||0,0),90);
+ const r=RATES[S.t]??RATES[36],dpS=P*S.dp/100,loan=P-dpS,mo=pay(loan,r,S.t),tot=mo*S.t,over=tot-loan;
+ const has=v&&v[3];$('carImg').hidden=!has;$('ph').hidden=!!has;if(has)$('carImg').src=`img/${v[3]}.webp`;$('phT').textContent=l.noPh;$('carImg').alt=m.n+(v?' — '+(S.lang==='ru'?v[1]:v[0]):'');
+ $('carName').textContent=m.n+(v?' - '+(S.lang==='ru'?v[1]:v[0]):'');$('carSq').innerHTML=v?`<i style="background:${esc(v[2])}"></i><i style="background:${esc(v[2])};filter:brightness(.8)"></i>`:'';$('carType').textContent=l.types[m.k]||'';
+ $('cols').innerHTML=vs.length<2?'':vs.map((x,i)=>{const nm=esc(S.lang==='ru'?x[1]:x[0]);return `<button type="button" data-c="${i}" aria-pressed="${i===S.c}"><span class="th">${x[3]?`<img src="img/${esc(x[3])}.webp" alt="" loading="lazy">`:`<em>${esc(l.soon)}</em>`}</span><span class="lb">${nm}<i style="background:${esc(x[2])}"></i></span></button>`}).join('');
+ $('price').textContent=num(P)+' '+l.cur;$('spec').textContent=m.s||'';$('war').textContent=m.w?l.war+': '+m.w:'';
+ $('dpBtns').innerHTML=DPS.map(d=>`<button type="button" data-dp="${d}" aria-pressed="${Math.abs(S.dp-d)<.01}">${d}%</button>`).join('');
+ if(document.activeElement!==$('dpPct'))$('dpPct').value=+S.dp.toFixed(2);
+ if(document.activeElement!==$('dpSum'))$('dpSum').value=num(dpS);
+ $('terms').innerHTML=TERMS.map(t=>`<button type="button" data-t="${t}" aria-pressed="${t===S.t}">${t}<small>${String(RATES[t]).replace('.',',')}%</small></button>`).join('');
+ $('mo').textContent=num(mo);$('mbarV').textContent=num(mo)+' '+l.cur;$('rchip').textContent=`${l.yr} · ${String(r).replace('.',',')}%`;
+ const vals=[num(P),`${num(dpS)} (${Math.round(S.dp)}%)`,num(loan),`${S.t} ${l.mo}`,String(r).replace('.',',')+'%',num(tot),num(over),num(tot+dpS)];
+ $('dl').innerHTML=l.rows.map((k,i)=>`<div class="${i===7?'hl':''}"><dt>${k}</dt><dd>${vals[i]}</dd></div>`).join('');
+ $('callA').textContent=m.t;$('callA').href=tl(m.t);
+ $('allP').textContent=l.allP(Math.round(S.dp),S.t,String(r).replace('.',','));
+ $('allT').innerHTML=`<thead><tr>${l.th.map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>`+MODELS.map((x,i)=>{const d=x.p*S.dp/100,ln=x.p-d,p=pay(ln,r,S.t);return `<tr data-m="${i}" class="${i===S.m?'on':''}"><td>${esc(x.n)}</td><td>${num(x.p)}</td><td>${num(d)}</td><td>${num(p)}</td><td>${num(p*S.t-ln)}</td></tr>`}).join('')+'</tbody>';
+ $('rateT').innerHTML=`<thead><tr>${l.rth.map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>`+TERMS.map(t=>{const p=pay(loan,RATES[t],t);return `<tr class="${t===S.t?'on':''}"><td>${t} ${l.mo}</td><td>${String(RATES[t]).replace('.',',')}%</td><td>${num(p)}</td><td>${num(p*t-loan)}</td></tr>`}).join('')+'</tbody>';
+ render.text=[`${m.n}${v?' · '+(S.lang==='ru'?v[1]:v[0]):''}`,`${l.rows[0]}: ${num(P)} ${l.cur}`,`${l.rows[1]}: ${num(dpS)} ${l.cur} (${Math.round(S.dp)}%)`,`${l.rows[3]}: ${S.t} ${l.mo}`,`${l.rows[4]}: ${String(r).replace('.',',')}%`,`${l.monthly}: ${num(mo)} ${l.cur}`,`${l.rows[6]}: ${num(over)} ${l.cur}`,`${l.rows[7]}: ${num(tot+dpS)} ${l.cur}`,'',S.mn?`${l.mgr}: ${S.mn}`:'',S.mp?`${l.mtel}: ${S.mp}`:'',`${l.callL}: ${m.t}`].filter((x,i,a)=>x!==''||(a[i-1]&&a[i-1]!=='')).join('\n').trim();
+ save();H?.snapshot(()=>S);
+}
+
+function start(d){if(d&&typeof d==='object'&&'m' in d)Object.assign(S,d);
+ if(!MODELS[S.m])S.m=0;if(!RATES[S.t])S.t=36;
+ $('mname').value=S.mn||'';$('mtel').value=S.mp||'';phones();i18n();render()}
+
+const firstC=()=>Math.max(0,(M().v||[]).findIndex(v=>v[3]));
+$('mdl').addEventListener('change',e=>{S.m=+e.target.value;S.c=firstC();render()});
+$('cols').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(b){S.c=+b.dataset.c;render()}});
+$('dpBtns').addEventListener('click',e=>{const b=e.target.closest('[data-dp]');if(b){S.dp=+b.dataset.dp;render()}});
+$('terms').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(b){S.t=+b.dataset.t;render()}});
+$('dpPct').addEventListener('input',e=>{const v=parseFloat(e.target.value.replace(',','.'));if(!isNaN(v)){S.dp=v;render()}});
+$('dpSum').addEventListener('input',e=>{const v=+e.target.value.replace(/\D/g,'');S.dp=Math.min(90,v/M().p*100);render();});
+$('dpSum').addEventListener('blur',()=>render());$('dpPct').addEventListener('blur',()=>render());
+$('mname').addEventListener('input',e=>{S.mn=e.target.value;render()});
+$('mtel').addEventListener('input',e=>{S.mp=e.target.value;render()});
+$('allT').addEventListener('click',e=>{const r=e.target.closest('[data-m]');if(r){S.m=+r.dataset.m;S.c=firstC();$('mdl').value=S.m;render();scrollTo({top:0,behavior:'smooth'})}});
+document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>{S.lang=b.dataset.lang;i18n();render()});
+$('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(render.text);$('st').textContent=L().copied}catch(e){$('st').textContent=L().copyFail}setTimeout(()=>$('st').textContent='',2200)});
+
+$('mbar').addEventListener('click',()=>document.querySelector('.res').scrollIntoView({behavior:'smooth'}));
+H?.ready?H.ready(start):start(H?.data??{});
+}
+</script>
+</body>
+</html>
