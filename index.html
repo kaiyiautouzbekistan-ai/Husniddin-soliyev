@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2305211a'/%3E%3Ctext x='16' y='22' font-family='Arial' font-size='16' font-weight='900' text-anchor='middle' fill='%237fe3b8'%3EA%3C/text%3E%3C/svg%3E">
 <title>Rassrochka kalkulyatori</title>
 <meta name="claude:search" content="A car installment (rassrochka) calculator for a dealer of Kaiyi, FAW and Wuling cars, in Uzbek and Russian. Pick a model and colour, choose the down payment and term, and see the monthly payment, yearly rate, overpayment and totals, with tables for every model and term. Dark green design with mint accents and cut-out car photos, like a dealer's credit calculator.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -77,7 +78,7 @@ select option{background:#0a2d22}
 .spec{font-size:14px;color:var(--soft);margin-top:6px}.war{font-size:14px;color:#ffb4a8;margin-top:2px}
 .btns{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
 .btns.t{grid-template-columns:repeat(5,minmax(0,1fr))}
-@media(max-width:520px){.btns{grid-template-columns:repeat(3,minmax(0,1fr))}.btns.t{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:520px){.btns{grid-template-columns:repeat(3,minmax(0,1fr))}.btns.t{grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}.btns.t button{font-size:16px}.btns.t button small{font-size:11px}}
 .btns button{min-height:52px;border-radius:14px;border:1px solid var(--line);background:#041a14;font-weight:800;font-size:17px;cursor:pointer;display:grid;place-items:center;line-height:1.1;padding:6px 0}
 .btns button small{font-size:12px;font-weight:600;color:var(--soft)}
 .btns button[aria-pressed=true]{background:var(--mint);color:#06231a;border-color:var(--mint)}
@@ -135,7 +136,8 @@ dl div.hl dd{color:var(--mint)}
 .cta.o{background:transparent;color:var(--mint);border:1.5px solid var(--mint)}
 .note{font-size:13px;color:var(--soft);margin:12px 0 0}
 .mbar{display:none}@media(max-width:900px){.mbar{display:flex;position:fixed;left:12px;right:12px;bottom:12px;z-index:6;justify-content:space-between;align-items:center;gap:10px;padding:12px 18px;border-radius:16px;background:var(--mint);color:#06231a;font-weight:800;border:0;box-shadow:0 10px 30px #0008;cursor:pointer}.mbar b{font-size:20px}body{padding-bottom:84px}}
-.st{min-height:20px;font-size:14px;color:var(--mint);text-align:center;margin-top:8px}
+.mbar.off{opacity:0;pointer-events:none;transform:translateY(20px)}.mbar{transition:opacity .2s,transform .2s}
+.st{min-height:20px;font-size:14px;color:var(--mint);text-align:center;margin-top:8px}.st.w{color:#ffb4a8}
 </style>
   <aside class="card res" aria-live="polite">
     <div class="k" data-i="monthly">Oylik to'lov</div>
@@ -161,6 +163,9 @@ tbody tr{cursor:pointer}tbody tr:hover td{background:#ffffff08}
 tr.on td{background:#7fe3b81f;color:var(--mint);font-weight:800}
 td small{display:block;font-size:12px;color:var(--soft);font-weight:500}
 .rt tbody tr{cursor:default}
+td .mp{display:none}
+@media(max-width:600px){#allT th:nth-child(2),#allT td:nth-child(2),#allT th:nth-child(3),#allT td:nth-child(3){display:none}td .mp{display:block}table{font-size:14px}th,td{padding:11px 6px}th{white-space:normal;font-size:11px;letter-spacing:.03em;vertical-align:bottom}td{font-size:13.5px}}
+@media(max-width:900px){.mbar span{font-size:14px;line-height:1.2}.mbar b{white-space:nowrap;font-size:18px}}
 footer{margin:34px 0 0;border-top:1px solid var(--line);padding:22px 0 30px;color:var(--soft);font-size:14px}
 footer .wrap{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
 </style>
@@ -182,13 +187,14 @@ footer .wrap{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
 <script>
 {
 const MODELS=[{"n": "Kaiyi X7 1.5 Turbo", "p": 274000000, "s": "1.5 Turbo, 156 ot kuchi", "w": "5 yil yoki 150 000 km", "t": "+998 55 588 75 55", "v": [["Qora", "Чёрный", "#151716", "x7_black"], ["Oq", "Белый", "#f4f4f2", "x7_white"], ["Kumush-kulrang", "Серебристо-серый", "#b9bcbf", "x7_silver"]], "k": "cross"}, {"n": "Kaiyi X7 1.6 Turbo", "p": 319500000, "s": "1.6 Turbo, 190 ot kuchi", "w": "5 yil yoki 150 000 km", "t": "+998 55 588 75 55", "v": [["Qora", "Чёрный", "#151716", "x7_black"], ["Oq", "Белый", "#f4f4f2", "x7_white"], ["Kumush-kulrang", "Серебристо-серый", "#b9bcbf", "x7_silver"]], "k": "cross"}, {"n": "Kaiyi X7 PHEV", "p": 336000000, "s": "110 PRO, 19.4 kWh, 1.5 Turbo", "w": "5 yil yoki 150 000 km; 8 yil yoki 150 000 km", "t": "+998 55 588 75 55", "v": [["Qora", "Чёрный", "#151716", "x7_black"], ["Oq", "Белый", "#f4f4f2", "x7_white"], ["Kumush-kulrang", "Серебристо-серый", "#b9bcbf", "x7_silver"]], "k": "cross"}, {"n": "Kaiyi X7 AWD", "p": 354000000, "s": "2.0 Turbo 4x4, 232 ot kuchi", "w": "5 yil yoki 150 000 km", "t": "+998 55 588 75 55", "v": [["Qora", "Чёрный", "#151716", "x7_black"], ["Oq", "Белый", "#f4f4f2", "x7_white"], ["Kumush-kulrang", "Серебристо-серый", "#b9bcbf", "x7_silver"]], "k": "cross"}, {"n": "FAW S04 EV PRO", "p": 254190000, "s": "61.47 kWh (LFP), CLTC 565 km, 166 ot kuchi", "w": "3 yil yoki 100 000 km; 8 yil yoki 120 000 km", "t": "+998 55 999 10 10", "v": [["Qora", "Чёрный", "#151716", "s04_black"], ["Oq", "Белый", "#f4f4f2", "s04_white"], ["Havorang", "Небесно-голубой", "#93bfe6", "s04_sky"]], "k": "cross"}, {"n": "FAW S04 EV MAX", "p": 270590000, "s": "61.47 kWh (LFP), CLTC 565 km, 166 ot kuchi", "w": "3 yil yoki 100 000 km; 8 yil yoki 150 000 km", "t": "+998 55 999 10 10", "v": [["Qora", "Чёрный", "#151716", "s04_black"], ["Oq", "Белый", "#f4f4f2", "s04_white"], ["Havorang", "Небесно-голубой", "#93bfe6", "s04_sky"]], "k": "cross"}, {"n": "FAW N09 PHEV", "p": 309990000, "s": "27.8 kWh (LFP), CLTC 240 km, 275 ot kuchi", "w": "6 yil yoki 150 000 km; 8 yil yoki 150 000 km", "t": "+998 55 999 10 10", "v": [["Qora", "Чёрный", "#151716", "n09_black"], ["Oq", "Белый", "#f4f4f2", "n09_white"], ["Yalpiz-kulrang", "Ментоловый серый", "#bcd3cd", "n09_menthol"]], "k": "sedan"}, {"n": "FAW N09 PRO EV", "p": 322390000, "s": "59.04 kWh (LFP), CLTC 565 km, 275 ot kuchi", "w": "6 yil yoki 150 000 km; 8 yil yoki 150 000 km", "t": "+998 55 999 10 10", "v": [["Qora", "Чёрный", "#151716", "n09_black"], ["Oq", "Белый", "#f4f4f2", "n09_white"], ["Yalpiz-kulrang", "Ментоловый серый", "#bcd3cd", "n09_menthol"]], "k": "sedan"}, {"n": "Wuling Starlight L", "p": 399900000, "s": "37.9 kWh (LFP), CLTC 565 km, 166 ot kuchi", "w": "3 yil yoki 100 000 km; 8 yil yoki 120 000 km", "t": "+998 55 999 10 10", "v": [["Qora", "Чёрный", "#151716", "wl_black"], ["Oq", "Белый", "#f4f4f2", "wl_white"], ["To'q yashil", "Тёмно-зелёный", "#1f4a3a", "wl_green"]], "k": "cross"}];
+const ASOF="17.12.2026"; // narxlar sanasini faqat shu yerda o'zgartiring
 const RATES={12:20.9,24:22.4,36:23.9,48:24.9,60:25.9};
 const DPS=[20,30,40,50,60,70];
 const T={
-uz:{chip:"Bo'lib to'lash",title:"Rassrochka kalkulyatori",asof:"Narxlar 17.12.2026 holatiga",model:"Model",price:"Narxi",down:"Boshlang'ich to'lov",dpPct:"To'lov, %",dpSum:"To'lov, so'm",term:"Muddat, oy",termHint:"Har bir muddat ostida yillik foiz stavkasi.",mgr:"Menejer",mname:"Ism familiya",mtel:"Telefon",phName:"Masalan, Aziz Karimov",mgrHint:"Bir marta yozing: shu qurilmada saqlanadi va mijozga yuboriladigan matnda chiqadi.",monthly:"Oylik to'lov",callL:"Savollar bo'lsa qo'ng'iroq qiling",copy:"Mijoz uchun matnni nusxalash",copied:"Matn nusxalandi",copyFail:"Nusxalab bo'lmadi",disc:"Hisob-kitob taxminiy. Yakuniy shartlar shartnomada belgilanadi.",allT:"Barcha modellar",allP:(d,t,r)=>`Tanlangan shart bilan: ${d}% · ${t} oy · ${r}%. Qatorni bossangiz, model tanlanadi.`,rateT:"Foiz jadvali",rateP:"Har bir muddat uchun yillik foiz va tanlangan model bo'yicha oylik to'lov.",cur:"so'm",mo:"oy",yr:"Yillik",war:"Kafolat",color:"Rang",noPh:"Bu rangdagi rasm tez orada",soon:"Rasm tez orada",
- rows:["Narxi","Boshlang'ich to'lov","Qolgan summa","Muddat","Yillik foiz","Rassrochka bo'yicha jami","Ortiqcha to'lov","Mashina uchun jami"],th:["Model","Narxi","Boshlang'ich","Oylik to'lov","Ortiqcha"],rth:["Muddat","Yillik foiz","Oylik to'lov","Ortiqcha"],types:{cross:"Krossover",sedan:"Sedan"},foot:"Kaiyi · FAW · Wuling · Narxlar 17.12.2026 holatiga"},
-ru:{chip:"Рассрочка",title:"Калькулятор рассрочки",asof:"Цены на 17.12.2026",model:"Модель",price:"Цена",down:"Первоначальный взнос",dpPct:"Взнос, %",dpSum:"Взнос, сум",term:"Срок, мес.",termHint:"Под каждым сроком — годовая ставка.",mgr:"Менеджер",mname:"Имя и фамилия",mtel:"Телефон",phName:"Например, Азиз Каримов",mgrHint:"Заполните один раз: сохранится на этом устройстве и попадёт в текст для клиента.",monthly:"Ежемесячный платёж",callL:"Есть вопросы? Звоните",copy:"Скопировать текст для клиента",copied:"Текст скопирован",copyFail:"Не удалось скопировать",disc:"Расчёт приблизительный. Окончательные условия — в договоре.",allT:"Все модели",allP:(d,t,r)=>`При выбранных условиях: ${d}% · ${t} мес. · ${r}%. Нажмите на строку, чтобы выбрать модель.`,rateT:"Таблица ставок",rateP:"Годовая ставка для каждого срока и платёж по выбранной модели.",cur:"сум",mo:"мес.",yr:"Годовая",war:"Гарантия",color:"Цвет",noPh:"Фото этого цвета скоро",soon:"Фото скоро",
- rows:["Цена","Первоначальный взнос","Остаток","Срок","Годовая ставка","Итого по рассрочке","Переплата","Итого за автомобиль"],th:["Модель","Цена","Взнос","Платёж в месяц","Переплата"],rth:["Срок","Ставка","Платёж в месяц","Переплата"],types:{cross:"Кроссовер",sedan:"Седан"},foot:"Kaiyi · FAW · Wuling · Цены на 17.12.2026"}};
+uz:{chip:"Bo'lib to'lash",title:"Rassrochka kalkulyatori",asof:`Narxlar ${ASOF} holatiga`,model:"Model",price:"Narxi",down:"Boshlang'ich to'lov",dpPct:"To'lov, %",dpSum:"To'lov, so'm",term:"Muddat, oy",termHint:"Har bir muddat ostida yillik foiz stavkasi.",mgr:"Menejer",mname:"Ism familiya",mtel:"Telefon",phName:"Masalan, Aziz Karimov",mgrHint:"Bir marta yozing: shu qurilmada saqlanadi va mijozga yuboriladigan matnda chiqadi.",monthly:"Oylik to'lov",callL:"Savollar bo'lsa qo'ng'iroq qiling",copy:"Mijoz uchun matnni nusxalash",copied:"Matn nusxalandi",copyFail:"Nusxalab bo'lmadi",noMgr:"Matn nusxalandi, lekin menejer ismi va telefoni yozilmagan",disc:"Hisob-kitob taxminiy. Yakuniy shartlar shartnomada belgilanadi.",allT:"Barcha modellar",allP:(d,t,r)=>`Tanlangan shart bilan: ${d}% · ${t} oy · ${r}%. Qatorni bossangiz, model tanlanadi.`,rateT:"Foiz jadvali",rateP:"Har bir muddat uchun yillik foiz va tanlangan model bo'yicha oylik to'lov.",cur:"so'm",mo:"oy",yr:"Yillik",war:"Kafolat",color:"Rang",noPh:"Bu rangdagi rasm tez orada",soon:"Rasm tez orada",
+ rows:["Narxi","Boshlang'ich to'lov","Qolgan summa","Muddat","Yillik foiz","Rassrochka bo'yicha jami","Ortiqcha to'lov","Mashina uchun jami"],th:["Model","Narxi","Boshlang'ich","Oylik to'lov","Ortiqcha"],rth:["Muddat","Yillik foiz","Oylik to'lov","Ortiqcha"],types:{cross:"Krossover",sedan:"Sedan"},foot:`Kaiyi · FAW · Wuling · Narxlar ${ASOF} holatiga`},
+ru:{chip:"Рассрочка",title:"Калькулятор рассрочки",asof:`Цены на ${ASOF}`,model:"Модель",price:"Цена",down:"Первоначальный взнос",dpPct:"Взнос, %",dpSum:"Взнос, сум",term:"Срок, мес.",termHint:"Под каждым сроком — годовая ставка.",mgr:"Менеджер",mname:"Имя и фамилия",mtel:"Телефон",phName:"Например, Азиз Каримов",mgrHint:"Заполните один раз: сохранится на этом устройстве и попадёт в текст для клиента.",monthly:"Ежемесячный платёж",callL:"Есть вопросы? Звоните",copy:"Скопировать текст для клиента",copied:"Текст скопирован",copyFail:"Не удалось скопировать",noMgr:"Текст скопирован, но имя и телефон менеджера не указаны",disc:"Расчёт приблизительный. Окончательные условия — в договоре.",allT:"Все модели",allP:(d,t,r)=>`При выбранных условиях: ${d}% · ${t} мес. · ${r}%. Нажмите на строку, чтобы выбрать модель.`,rateT:"Таблица ставок",rateP:"Годовая ставка для каждого срока и платёж по выбранной модели.",cur:"сум",mo:"мес.",yr:"Годовая",war:"Гарантия",color:"Цвет",noPh:"Фото этого цвета скоро",soon:"Фото скоро",
+ rows:["Цена","Первоначальный взнос","Остаток","Срок","Годовая ставка","Итого по рассрочке","Переплата","Итого за автомобиль"],th:["Модель","Цена","Взнос","Платёж в месяц","Переплата"],rth:["Срок","Ставка","Платёж в месяц","Переплата"],types:{cross:"Кроссовер",sedan:"Седан"},foot:`Kaiyi · FAW · Wuling · Цены на ${ASOF}`}};
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const num=n=>Math.round(n).toLocaleString('ru-RU').replace(/\s/g,' ');
@@ -200,6 +206,8 @@ try{Object.assign(S,JSON.parse(localStorage.getItem('rk-2'))||{})}catch(e){}
 const H=self.claude?.hot;
 const save=()=>{try{localStorage.setItem('rk-2',JSON.stringify(S))}catch(e){}};
 const L=()=>T[S.lang];
+const yrRu=n=>{n=+n;const a=n%10,b=n%100;return a===1&&b!==11?'год':a>=2&&a<=4&&(b<12||b>14)?'года':'лет'};
+const loc=s=>S.lang!=='ru'||!s?s:String(s).replace(/ ot kuchi/g,' л.с.').replace(/(\d+) yil yoki/g,(_,n)=>`${n} ${yrRu(n)} или`).replace(/ km\b/g,' км');
 const M=()=>MODELS[S.m]||MODELS[0];
 
 function phones(){const g={};for(const x of MODELS){const b=x.n.split(' ')[0];(g[x.t]=g[x.t]||[]);if(!g[x.t].includes(b))g[x.t].push(b)}
@@ -216,9 +224,9 @@ function render(){
  const v=vs[S.c];const P=m.p;S.dp=Math.min(Math.max(+S.dp||0,0),90);
  const r=RATES[S.t]??RATES[36],dpS=P*S.dp/100,loan=P-dpS,mo=pay(loan,r,S.t),tot=mo*S.t,over=tot-loan;
  const has=v&&v[3];$('carImg').hidden=!has;$('ph').hidden=!!has;if(has)$('carImg').src=`img/${v[3]}.webp`;$('phT').textContent=l.noPh;$('carImg').alt=m.n+(v?' — '+(S.lang==='ru'?v[1]:v[0]):'');
- $('carName').textContent=m.n+(v?' - '+(S.lang==='ru'?v[1]:v[0]):'');$('carSq').innerHTML=v?`<i style="background:${esc(v[2])}"></i><i style="background:${esc(v[2])};filter:brightness(.8)"></i>`:'';$('carType').textContent=l.types[m.k]||'';
+ $('carName').textContent=m.n+(v?' - '+(S.lang==='ru'?v[1]:v[0]):'');$('carSq').innerHTML=v?`<i style="background:${esc(v[2])}"></i>`:'';$('carType').textContent=l.types[m.k]||'';
  $('cols').innerHTML=vs.length<2?'':vs.map((x,i)=>{const nm=esc(S.lang==='ru'?x[1]:x[0]);return `<button type="button" data-c="${i}" aria-pressed="${i===S.c}"><span class="th">${x[3]?`<img src="img/${esc(x[3])}.webp" alt="" loading="lazy">`:`<em>${esc(l.soon)}</em>`}</span><span class="lb">${nm}<i style="background:${esc(x[2])}"></i></span></button>`}).join('');
- $('price').textContent=num(P)+' '+l.cur;$('spec').textContent=m.s||'';$('war').textContent=m.w?l.war+': '+m.w:'';
+ $('price').textContent=num(P)+' '+l.cur;$('spec').textContent=loc(m.s||'');$('war').textContent=m.w?l.war+': '+loc(m.w):'';
  $('dpBtns').innerHTML=DPS.map(d=>`<button type="button" data-dp="${d}" aria-pressed="${Math.abs(S.dp-d)<.01}">${d}%</button>`).join('');
  if(document.activeElement!==$('dpPct'))$('dpPct').value=+S.dp.toFixed(2);
  if(document.activeElement!==$('dpSum'))$('dpSum').value=num(dpS);
@@ -228,7 +236,7 @@ function render(){
  $('dl').innerHTML=l.rows.map((k,i)=>`<div class="${i===7?'hl':''}"><dt>${k}</dt><dd>${vals[i]}</dd></div>`).join('');
  $('callA').textContent=m.t;$('callA').href=tl(m.t);
  $('allP').textContent=l.allP(Math.round(S.dp),S.t,String(r).replace('.',','));
- $('allT').innerHTML=`<thead><tr>${l.th.map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>`+MODELS.map((x,i)=>{const d=x.p*S.dp/100,ln=x.p-d,p=pay(ln,r,S.t);return `<tr data-m="${i}" class="${i===S.m?'on':''}"><td>${esc(x.n)}</td><td>${num(x.p)}</td><td>${num(d)}</td><td>${num(p)}</td><td>${num(p*S.t-ln)}</td></tr>`}).join('')+'</tbody>';
+ $('allT').innerHTML=`<thead><tr>${l.th.map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>`+MODELS.map((x,i)=>{const d=x.p*S.dp/100,ln=x.p-d,p=pay(ln,r,S.t);return `<tr data-m="${i}" class="${i===S.m?'on':''}"><td>${esc(x.n)}<small class="mp">${num(x.p)} ${l.cur}</small></td><td>${num(x.p)}</td><td>${num(d)}</td><td>${num(p)}</td><td>${num(p*S.t-ln)}</td></tr>`}).join('')+'</tbody>';
  $('rateT').innerHTML=`<thead><tr>${l.rth.map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>`+TERMS.map(t=>{const p=pay(loan,RATES[t],t);return `<tr class="${t===S.t?'on':''}"><td>${t} ${l.mo}</td><td>${String(RATES[t]).replace('.',',')}%</td><td>${num(p)}</td><td>${num(p*t-loan)}</td></tr>`}).join('')+'</tbody>';
  render.text=[`${m.n}${v?' · '+(S.lang==='ru'?v[1]:v[0]):''}`,`${l.rows[0]}: ${num(P)} ${l.cur}`,`${l.rows[1]}: ${num(dpS)} ${l.cur} (${Math.round(S.dp)}%)`,`${l.rows[3]}: ${S.t} ${l.mo}`,`${l.rows[4]}: ${String(r).replace('.',',')}%`,`${l.monthly}: ${num(mo)} ${l.cur}`,`${l.rows[6]}: ${num(over)} ${l.cur}`,`${l.rows[7]}: ${num(tot+dpS)} ${l.cur}`,'',S.mn?`${l.mgr}: ${S.mn}`:'',S.mp?`${l.mtel}: ${S.mp}`:'',`${l.callL}: ${m.t}`].filter((x,i,a)=>x!==''||(a[i-1]&&a[i-1]!=='')).join('\n').trim();
  save();H?.snapshot(()=>S);
@@ -249,10 +257,12 @@ $('dpSum').addEventListener('blur',()=>render());$('dpPct').addEventListener('bl
 $('mname').addEventListener('input',e=>{S.mn=e.target.value;render()});
 $('mtel').addEventListener('input',e=>{S.mp=e.target.value;render()});
 $('allT').addEventListener('click',e=>{const r=e.target.closest('[data-m]');if(r){S.m=+r.dataset.m;S.c=firstC();$('mdl').value=S.m;render();scrollTo({top:0,behavior:'smooth'})}});
-document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>{S.lang=b.dataset.lang;i18n();render()});
-$('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(render.text);$('st').textContent=L().copied}catch(e){$('st').textContent=L().copyFail}setTimeout(()=>$('st').textContent='',2200)});
+document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>{S.lang=b.dataset.lang;clearTimeout(stT);$('st').textContent='';$('st').classList.remove('w');i18n();render()});
+let stT;const status=(t,w)=>{const e=$('st');e.textContent=t;e.classList.toggle('w',!!w);clearTimeout(stT);stT=setTimeout(()=>{e.textContent='';e.classList.remove('w')},w?4000:2200)};
+$('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(render.text);const miss=!S.mn.trim()||!S.mp.trim();status(miss?L().noMgr:L().copied,miss);if(miss&&!S.mn.trim())$('mname').focus()}catch(e){status(L().copyFail,true)}});
 
 $('mbar').addEventListener('click',()=>document.querySelector('.res').scrollIntoView({behavior:'smooth'}));
+if('IntersectionObserver' in window)new IntersectionObserver(es=>{for(const e of es)$('mbar').classList.toggle('off',e.isIntersecting)},{threshold:.15}).observe(document.querySelector('.res'));
 H?.ready?H.ready(start):start(H?.data??{});
 }
 </script>
