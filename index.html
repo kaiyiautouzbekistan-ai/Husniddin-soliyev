@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2305211a'/%3E%3Ctext x='16' y='22' font-family='Arial' font-size='16' font-weight='900' text-anchor='middle' fill='%237fe3b8'%3EA%3C/text%3E%3C/svg%3E">
-<title>Rassrochka kalkulyatori</title>
-<meta name="claude:search" content="A car installment (rassrochka) calculator for a dealer of Kaiyi, FAW and Wuling cars, in Uzbek and Russian. Pick a model and colour, choose the down payment and term, and see the monthly payment, yearly rate, overpayment and totals, with tables for every model and term. Dark green design with mint accents and cut-out car photos, like a dealer's credit calculator.">
+<title>Kredit kalkulyatori</title>
+<meta name="claude:search" content="A car loan (avtokredit) calculator for a dealer of Kaiyi, FAW and Wuling cars, in Uzbek and Russian. Pick a model and colour, choose the down payment and term, and see the monthly payment, yearly rate, overpayment and totals, with tables for every model and term. Dark green design with mint accents and cut-out car photos, like a dealer's credit calculator.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
@@ -50,9 +50,9 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px
 .hero p{margin:0;color:var(--soft)}
 </style>
 <div class="wrap"><header class="hero"><i></i>
-  <span class="chip" data-i="chip">Bo'lib to'lash</span>
-  <h1 data-i="title">Rassrochka kalkulyatori</h1>
-  <p data-i="asof">Narxlar 17.12.2026 holatiga</p>
+  <span class="chip" data-i="chip">Avtokredit</span>
+  <h1 data-i="title">Kredit kalkulyatori</h1>
+  <p id="asof"></p>
 </header></div>
 
 <style>
@@ -78,7 +78,9 @@ select option{background:#0a2d22}
 .spec{font-size:14px;color:var(--soft);margin-top:6px}.war{font-size:14px;color:#ffb4a8;margin-top:2px}
 .btns{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
 .btns.t{grid-template-columns:repeat(5,minmax(0,1fr))}
-@media(max-width:520px){.btns{grid-template-columns:repeat(3,minmax(0,1fr))}.btns.t{grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}.btns.t button{font-size:16px}.btns.t button small{font-size:11px}}
+.btns.i{grid-template-columns:repeat(3,minmax(0,1fr))}.btns.i button{font-size:14px;font-weight:700;padding:8px 6px;text-align:center}
+.btns button.na small{color:#ffb4a8}.btns button.na{opacity:.7}
+@media(max-width:520px){.btns{grid-template-columns:repeat(3,minmax(0,1fr))}.btns.t{grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}.btns.t button{font-size:16px}.btns.t button small{font-size:11px}.btns.i{grid-template-columns:minmax(0,1fr);gap:6px}.btns.i button{min-height:46px}}
 .btns button{min-height:52px;border-radius:14px;border:1px solid var(--line);background:#041a14;font-weight:800;font-size:17px;cursor:pointer;display:grid;place-items:center;line-height:1.1;padding:6px 0}
 .btns button small{font-size:12px;font-weight:600;color:var(--soft)}
 .btns button[aria-pressed=true]{background:var(--mint);color:#06231a;border-color:var(--mint)}
@@ -105,9 +107,12 @@ select option{background:#0a2d22}
       <div class="fld"><label for="dpSum" data-i="dpSum">To'lov, so'm</label><input id="dpSum" inputmode="numeric" autocomplete="off"></div>
     </div>
 
+    <h2 class="lab" data-i="inc">Daromad turi</h2>
+    <div class="btns i" id="incs"></div>
+
     <h2 class="lab" data-i="term">Muddat, oy</h2>
     <div class="btns t" id="terms"></div>
-    <p class="hint" data-i="termHint">Har bir muddat ostida yillik foiz stavkasi.</p>
+    <p class="hint" data-i="termHint">Har bir muddat ostida tanlangan shartlardagi yillik foiz.</p>
 
     <h2 class="lab" data-i="mgr">Menejer</h2>
     <div class="two" style="margin-top:0">
@@ -127,13 +132,18 @@ select option{background:#0a2d22}
 .rchip{display:inline-block;background:#7fe3b826;color:var(--mint);font-weight:800;font-size:13px;letter-spacing:.06em;text-transform:uppercase;padding:7px 14px;border-radius:999px}
 dl{margin:18px 0 0}
 dl div{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-top:1px solid var(--line)}
-dt{color:var(--soft)}dd{margin:0;font-weight:800;text-align:end}
+dt{color:var(--soft)}dd{margin:0;font-weight:800;text-align:end;white-space:nowrap}
 dl div.hl dd{color:var(--mint)}
 .call{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:16px;padding:16px;border-radius:16px;background:#ffffff0a;border:1px solid var(--line)}
 .call span{color:var(--soft);font-size:14px}
 .call a{color:var(--mint);font-weight:900;font-size:20px;text-decoration:none}
-.cta{width:100%;min-height:54px;margin-top:14px;border:0;border-radius:14px;background:var(--mint);color:#06231a;font-weight:900;font-size:16px;cursor:pointer}
-.cta.o{background:transparent;color:var(--mint);border:1.5px solid var(--mint)}
+.cta{width:100%;min-height:58px;margin-top:14px;border:0;border-radius:999px;background:var(--mint);color:#06231a;font-weight:800;font-size:16px;letter-spacing:.06em;text-transform:uppercase;cursor:pointer}
+.cta.o{background:transparent;color:var(--ink);border:1.5px solid var(--line)}.cta.o:hover{border-color:var(--mint)}
+.cta:disabled{opacity:.5;cursor:default}
+.mgrc{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:16px;padding:18px 20px;border-radius:18px;background:#041a14;border:1px solid var(--line)}.mgrc[hidden]{display:none}
+.mgrc span{display:block;color:var(--soft);font-size:14px}.mgrc b{display:block;font-size:18px;font-weight:800}
+.mgrc a{color:var(--mint);font-weight:900;font-size:18px;text-decoration:none}
+.na{margin:4px 0 8px;padding:12px 14px;border-radius:12px;background:#ffb4a81a;color:#ffb4a8;font-size:14px;font-weight:600}.na[hidden]{display:none}
 .note{font-size:13px;color:var(--soft);margin:12px 0 0}
 .mbar{display:none}@media(max-width:900px){.mbar{display:flex;position:fixed;left:12px;right:12px;bottom:12px;z-index:6;justify-content:space-between;align-items:center;gap:10px;padding:12px 18px;border-radius:16px;background:var(--mint);color:#06231a;font-weight:800;border:0;box-shadow:0 10px 30px #0008;cursor:pointer}.mbar b{font-size:20px}body{padding-bottom:84px}}
 .mbar.off{opacity:0;pointer-events:none;transform:translateY(20px)}.mbar{transition:opacity .2s,transform .2s}
@@ -143,9 +153,13 @@ dl div.hl dd{color:var(--mint)}
     <div class="k" data-i="monthly">Oylik to'lov</div>
     <div class="big"><b id="mo">—</b><span id="cur">so'm</span></div>
     <span class="rchip" id="rchip"></span>
+    <p class="na" id="na" hidden></p>
     <dl id="dl"></dl>
     <div class="call"><span data-i="callL">Savollar bo'lsa qo'ng'iroq qiling</span><a id="callA" href="#"></a></div>
-    <button class="cta" id="copy" data-i="copy">Mijoz uchun matnni nusxalash</button>
+    <div class="mgrc" id="mgrc" hidden><div><span data-i="mgrCard">Sizning menejeringiz</span><b id="mgrN"></b></div><a id="mgrP"></a></div>
+    <button class="cta" id="pdf" type="button" data-i="pdf">PDF yuklab olish</button>
+    <button class="cta o" id="share" type="button" data-i="share">PDF ni mijozga yuborish</button>
+    <button class="cta o" id="copy" type="button" data-i="copy">Mijoz uchun matnni nusxalash</button>
     <div class="st" id="st" role="status"></div>
     <p class="note" data-i="disc">Hisob-kitob taxminiy. Yakuniy shartlar shartnomada belgilanadi.</p>
   </aside>
@@ -161,6 +175,7 @@ th:first-child,td:first-child{text-align:left}
 th{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--soft)}
 tbody tr{cursor:pointer}tbody tr:hover td{background:#ffffff08}
 tr.on td{background:#7fe3b81f;color:var(--mint);font-weight:800}
+.rt td.cur{outline:2px solid var(--mint);outline-offset:-2px;border-radius:6px}.rt td.dim{color:var(--soft)}.rt tr.g td{border-top:1px solid #ffffff30}
 td small{display:block;font-size:12px;color:var(--soft);font-weight:500}
 .rt tbody tr{cursor:default}
 td .mp{display:none}
@@ -177,79 +192,154 @@ footer .wrap{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
   </section>
   <section class="card sec">
     <h3 data-i="rateT">Foiz jadvali</h3>
-    <p data-i="rateP">Har bir muddat uchun yillik foiz va tanlangan model bo'yicha oylik to'lov.</p>
+    <p id="rateP"></p>
     <div class="scroll"><table class="rt" id="rateT"></table></div>
   </section>
 </div>
 <button class="mbar" id="mbar" type="button"><span data-i="monthly">Oylik to'lov</span><b id="mbarV"></b></button>
 <footer><div class="wrap"><span id="foot"></span><span id="footTel"></span></div></footer>
 
+<script src="sozlamalar.js"></script>
 <script>
 {
 const MODELS=[{"n": "Kaiyi X7 1.5 Turbo", "p": 274000000, "s": "1.5 Turbo, 156 ot kuchi", "w": "5 yil yoki 150 000 km", "t": "+998 55 588 75 55", "v": [["Qora", "Чёрный", "#151716", "x7_black"], ["Oq", "Белый", "#f4f4f2", "x7_white"], ["Kumush-kulrang", "Серебристо-серый", "#b9bcbf", "x7_silver"]], "k": "cross"}, {"n": "Kaiyi X7 1.6 Turbo", "p": 319500000, "s": "1.6 Turbo, 190 ot kuchi", "w": "5 yil yoki 150 000 km", "t": "+998 55 588 75 55", "v": [["Qora", "Чёрный", "#151716", "x7_black"], ["Oq", "Белый", "#f4f4f2", "x7_white"], ["Kumush-kulrang", "Серебристо-серый", "#b9bcbf", "x7_silver"]], "k": "cross"}, {"n": "Kaiyi X7 PHEV", "p": 336000000, "s": "110 PRO, 19.4 kWh, 1.5 Turbo", "w": "5 yil yoki 150 000 km; 8 yil yoki 150 000 km", "t": "+998 55 588 75 55", "v": [["Qora", "Чёрный", "#151716", "x7_black"], ["Oq", "Белый", "#f4f4f2", "x7_white"], ["Kumush-kulrang", "Серебристо-серый", "#b9bcbf", "x7_silver"]], "k": "cross"}, {"n": "Kaiyi X7 AWD", "p": 354000000, "s": "2.0 Turbo 4x4, 232 ot kuchi", "w": "5 yil yoki 150 000 km", "t": "+998 55 588 75 55", "v": [["Qora", "Чёрный", "#151716", "x7_black"], ["Oq", "Белый", "#f4f4f2", "x7_white"], ["Kumush-kulrang", "Серебристо-серый", "#b9bcbf", "x7_silver"]], "k": "cross"}, {"n": "FAW S04 EV PRO", "p": 254190000, "s": "61.47 kWh (LFP), CLTC 565 km, 166 ot kuchi", "w": "3 yil yoki 100 000 km; 8 yil yoki 120 000 km", "t": "+998 55 999 10 10", "v": [["Qora", "Чёрный", "#151716", "s04_black"], ["Oq", "Белый", "#f4f4f2", "s04_white"], ["Havorang", "Небесно-голубой", "#93bfe6", "s04_sky"]], "k": "cross"}, {"n": "FAW S04 EV MAX", "p": 270590000, "s": "61.47 kWh (LFP), CLTC 565 km, 166 ot kuchi", "w": "3 yil yoki 100 000 km; 8 yil yoki 150 000 km", "t": "+998 55 999 10 10", "v": [["Qora", "Чёрный", "#151716", "s04_black"], ["Oq", "Белый", "#f4f4f2", "s04_white"], ["Havorang", "Небесно-голубой", "#93bfe6", "s04_sky"]], "k": "cross"}, {"n": "FAW N09 PHEV", "p": 309990000, "s": "27.8 kWh (LFP), CLTC 240 km, 275 ot kuchi", "w": "6 yil yoki 150 000 km; 8 yil yoki 150 000 km", "t": "+998 55 999 10 10", "v": [["Qora", "Чёрный", "#151716", "n09_black"], ["Oq", "Белый", "#f4f4f2", "n09_white"], ["Yalpiz-kulrang", "Ментоловый серый", "#bcd3cd", "n09_menthol"]], "k": "sedan"}, {"n": "FAW N09 PRO EV", "p": 322390000, "s": "59.04 kWh (LFP), CLTC 565 km, 275 ot kuchi", "w": "6 yil yoki 150 000 km; 8 yil yoki 150 000 km", "t": "+998 55 999 10 10", "v": [["Qora", "Чёрный", "#151716", "n09_black"], ["Oq", "Белый", "#f4f4f2", "n09_white"], ["Yalpiz-kulrang", "Ментоловый серый", "#bcd3cd", "n09_menthol"]], "k": "sedan"}, {"n": "Wuling Starlight L", "p": 399900000, "s": "37.9 kWh (LFP), CLTC 565 km, 166 ot kuchi", "w": "3 yil yoki 100 000 km; 8 yil yoki 120 000 km", "t": "+998 55 999 10 10", "v": [["Qora", "Чёрный", "#151716", "wl_black"], ["Oq", "Белый", "#f4f4f2", "wl_white"], ["To'q yashil", "Тёмно-зелёный", "#1f4a3a", "wl_green"]], "k": "cross"}];
-const ASOF="17.12.2026"; // narxlar sanasini faqat shu yerda o'zgartiring
-const RATES={12:20.9,24:22.4,36:23.9,48:24.9,60:25.9};
+const CFG=window.SOZLAMALAR||{versiya:'',narxSanasi:'',foizlar:{36:{30:[23.9,23.9,23.9]}}};
+const ASOF=CFG.narxSanasi;
+const F=CFG.foizlar;
+const TERMS=Object.keys(F).map(Number).sort((a,b)=>a-b);
 const DPS=[20,30,40,50,60,70];
+// Foizni topish: muddat t, boshlang'ich to'lov dp (%), daromad turi k (0,1,2)
+function rate(t,dp,k){const row=F[t]||{};const tiers=Object.keys(row).map(Number).sort((a,b)=>a-b);
+ let tier=null;for(const x of tiers)if(dp+1e-9>=x)tier=x;
+ const r=tier==null?null:row[tier][k];
+ if(r!=null)return{r,tier};
+ const need=tiers.find(x=>x>(tier??-1)&&row[x][k]!=null);return{r:null,tier,need}}
+const f1=r=>String(r).replace('.',',');
 const T={
-uz:{chip:"Bo'lib to'lash",title:"Rassrochka kalkulyatori",asof:`Narxlar ${ASOF} holatiga`,model:"Model",price:"Narxi",down:"Boshlang'ich to'lov",dpPct:"To'lov, %",dpSum:"To'lov, so'm",term:"Muddat, oy",termHint:"Har bir muddat ostida yillik foiz stavkasi.",mgr:"Menejer",mname:"Ism familiya",mtel:"Telefon",phName:"Masalan, Aziz Karimov",mgrHint:"Bir marta yozing: shu qurilmada saqlanadi va mijozga yuboriladigan matnda chiqadi.",monthly:"Oylik to'lov",callL:"Savollar bo'lsa qo'ng'iroq qiling",copy:"Mijoz uchun matnni nusxalash",copied:"Matn nusxalandi",copyFail:"Nusxalab bo'lmadi",noMgr:"Matn nusxalandi, lekin menejer ismi va telefoni yozilmagan",disc:"Hisob-kitob taxminiy. Yakuniy shartlar shartnomada belgilanadi.",allT:"Barcha modellar",allP:(d,t,r)=>`Tanlangan shart bilan: ${d}% · ${t} oy · ${r}%. Qatorni bossangiz, model tanlanadi.`,rateT:"Foiz jadvali",rateP:"Har bir muddat uchun yillik foiz va tanlangan model bo'yicha oylik to'lov.",cur:"so'm",mo:"oy",yr:"Yillik",war:"Kafolat",color:"Rang",noPh:"Bu rangdagi rasm tez orada",soon:"Rasm tez orada",
- rows:["Narxi","Boshlang'ich to'lov","Qolgan summa","Muddat","Yillik foiz","Rassrochka bo'yicha jami","Ortiqcha to'lov","Mashina uchun jami"],th:["Model","Narxi","Boshlang'ich","Oylik to'lov","Ortiqcha"],rth:["Muddat","Yillik foiz","Oylik to'lov","Ortiqcha"],types:{cross:"Krossover",sedan:"Sedan"},foot:`Kaiyi · FAW · Wuling · Narxlar ${ASOF} holatiga`},
-ru:{chip:"Рассрочка",title:"Калькулятор рассрочки",asof:`Цены на ${ASOF}`,model:"Модель",price:"Цена",down:"Первоначальный взнос",dpPct:"Взнос, %",dpSum:"Взнос, сум",term:"Срок, мес.",termHint:"Под каждым сроком — годовая ставка.",mgr:"Менеджер",mname:"Имя и фамилия",mtel:"Телефон",phName:"Например, Азиз Каримов",mgrHint:"Заполните один раз: сохранится на этом устройстве и попадёт в текст для клиента.",monthly:"Ежемесячный платёж",callL:"Есть вопросы? Звоните",copy:"Скопировать текст для клиента",copied:"Текст скопирован",copyFail:"Не удалось скопировать",noMgr:"Текст скопирован, но имя и телефон менеджера не указаны",disc:"Расчёт приблизительный. Окончательные условия — в договоре.",allT:"Все модели",allP:(d,t,r)=>`При выбранных условиях: ${d}% · ${t} мес. · ${r}%. Нажмите на строку, чтобы выбрать модель.`,rateT:"Таблица ставок",rateP:"Годовая ставка для каждого срока и платёж по выбранной модели.",cur:"сум",mo:"мес.",yr:"Годовая",war:"Гарантия",color:"Цвет",noPh:"Фото этого цвета скоро",soon:"Фото скоро",
- rows:["Цена","Первоначальный взнос","Остаток","Срок","Годовая ставка","Итого по рассрочке","Переплата","Итого за автомобиль"],th:["Модель","Цена","Взнос","Платёж в месяц","Переплата"],rth:["Срок","Ставка","Платёж в месяц","Переплата"],types:{cross:"Кроссовер",sedan:"Седан"},foot:`Kaiyi · FAW · Wuling · Цены на ${ASOF}`}};
+uz:{chip:"Avtokredit",title:"Kredit kalkulyatori",asof:d=>`Narxlar ${d} holatiga`,model:"Model",price:"Narxi",down:"Boshlang'ich to'lov",dpPct:"To'lov, %",dpSum:"To'lov, so'm",inc:"Daromad turi",incs:["Ish haqi loyihasida","Rasmiy daromadli","Rasmiy daromadsiz"],term:"Muddat, oy",termHint:"Har bir muddat ostida tanlangan shartlardagi yillik foiz.",mgr:"Menejer",mname:"Ism familiya",mtel:"Telefon",phName:"Masalan, Aziz Karimov",mgrHint:"Bir marta yozing: shu qurilmada saqlanadi, PDF va mijozga yuboriladigan matnda chiqadi.",mgrCard:"Sizning menejeringiz",monthly:"Oylik to'lov",callL:"Savollar bo'lsa qo'ng'iroq qiling",pdf:"PDF yuklab olish",share:"PDF ni mijozga yuborish",copy:"Mijoz uchun matnni nusxalash",copied:"Matn nusxalandi",copyFail:"Nusxalab bo'lmadi",noMgr:"Tayyor, lekin menejer ismi va telefoni yozilmagan",pdfOk:"PDF yuklab olindi",pdfErr:"PDF tayyorlab bo'lmadi",shared:"Yuborildi",noShare:"Bu brauzer to'g'ridan-to'g'ri yubora olmaydi: PDF yuklab olindi, uni Telegram orqali yuboring",naMsg:n=>n?`Bu shartda kredit berilmaydi: boshlang'ich to'lov kamida ${n}% bo'lishi kerak.`:"Bu shartda kredit berilmaydi: boshqa muddat yoki daromad turini tanlang.",disc:"Hisob-kitob taxminiy. Yakuniy shartlar bank bilan tuziladigan shartnomada belgilanadi.",allT:"Barcha modellar",allP:(d,t,r)=>`Tanlangan shart bilan: ${d}% · ${t} oy · ${r}. Qatorni bossangiz, model tanlanadi.`,rateT:"Foiz jadvali",rateP:v=>`${v}: muddat, boshlang'ich badal va daromad turi bo'yicha yillik foiz. Tanlangan shart belgilangan.`,cur:"so'm",mo:"oy",yr:"Yillik",war:"Kafolat",noPh:"Bu rangdagi rasm tez orada",soon:"Rasm tez orada",from:"dan",pdfT:"Kredit hisob-kitobi",dealer:"Avtosalon",
+ rows:["Narxi","Boshlang'ich to'lov","Kredit summasi","Muddat","Yillik foiz","Kredit bo'yicha jami to'lov","Ortiqcha to'lov","Mashina uchun jami"],th:["Model","Narxi","Boshlang'ich","Oylik to'lov","Ortiqcha"],rth:["Muddat","Badal"],foot:d=>`Kaiyi · FAW · Wuling · Narxlar ${d} holatiga`},
+ru:{chip:"Автокредит",title:"Кредитный калькулятор",asof:d=>`Цены на ${d}`,model:"Модель",price:"Цена",down:"Первоначальный взнос",dpPct:"Взнос, %",dpSum:"Взнос, сум",inc:"Тип дохода",incs:["Зарплатный проект","С официальным доходом","Без официального дохода"],term:"Срок, мес.",termHint:"Под каждым сроком — годовая ставка при выбранных условиях.",mgr:"Менеджер",mname:"Имя и фамилия",mtel:"Телефон",phName:"Например, Азиз Каримов",mgrHint:"Заполните один раз: сохранится на этом устройстве и попадёт в PDF и текст для клиента.",mgrCard:"Ваш менеджер",monthly:"Ежемесячный платёж",callL:"Есть вопросы? Звоните",pdf:"Скачать PDF",share:"Отправить PDF клиенту",copy:"Скопировать текст для клиента",copied:"Текст скопирован",copyFail:"Не удалось скопировать",noMgr:"Готово, но имя и телефон менеджера не указаны",pdfOk:"PDF скачан",pdfErr:"Не удалось создать PDF",shared:"Отправлено",noShare:"Этот браузер не умеет отправлять файл напрямую: PDF скачан, отправьте его через Telegram",naMsg:n=>n?`Кредит на этих условиях не выдаётся: взнос должен быть не меньше ${n}%.`:"Кредит на этих условиях не выдаётся: выберите другой срок или тип дохода.",disc:"Расчёт приблизительный. Окончательные условия — в договоре с банком.",allT:"Все модели",allP:(d,t,r)=>`При выбранных условиях: ${d}% · ${t} мес. · ${r}. Нажмите на строку, чтобы выбрать модель.`,rateT:"Таблица ставок",rateP:v=>`${v}: годовая ставка по сроку, взносу и типу дохода. Выбранные условия отмечены.`,cur:"сум",mo:"мес.",yr:"Годовая",war:"Гарантия",noPh:"Фото этого цвета скоро",soon:"Фото скоро",from:"от",pdfT:"Расчёт автокредита",dealer:"Автосалон",
+ rows:["Цена","Первоначальный взнос","Сумма кредита","Срок","Годовая ставка","Всего выплат по кредиту","Переплата","Итого за автомобиль"],th:["Модель","Цена","Взнос","Платёж в месяц","Переплата"],rth:["Срок","Взнос"],foot:d=>`Kaiyi · FAW · Wuling · Цены на ${d}`}};
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const num=n=>Math.round(n).toLocaleString('ru-RU').replace(/\s/g,' ');
 const tl=t=>'tel:'+String(t).replace(/[^+\d]/g,'');
 const pay=(P,r,n)=>{const i=r/1200;return P<=0?0:i?P*i/(1-(1+i)**-n):P/n};
-const TERMS=Object.keys(RATES).map(Number);
-let S={lang:'uz',m:0,c:0,dp:30,t:36,mn:'',mp:''};
-try{Object.assign(S,JSON.parse(localStorage.getItem('rk-2'))||{})}catch(e){}
+let S={lang:'uz',m:0,c:0,dp:30,t:36,k:1,mn:'',mp:''};
+try{const o=JSON.parse(localStorage.getItem('rk-2'))||{};S.mn=o.mn||'';S.mp=o.mp||'';S.lang=o.lang||'uz'}catch(e){}
+try{Object.assign(S,JSON.parse(localStorage.getItem('rk-3'))||{})}catch(e){}
 const H=self.claude?.hot;
-const save=()=>{try{localStorage.setItem('rk-2',JSON.stringify(S))}catch(e){}};
+const save=()=>{try{localStorage.setItem('rk-3',JSON.stringify(S))}catch(e){}};
 const L=()=>T[S.lang];
+const M=()=>MODELS[S.m]||MODELS[0];
 const yrRu=n=>{n=+n;const a=n%10,b=n%100;return a===1&&b!==11?'год':a>=2&&a<=4&&(b<12||b>14)?'года':'лет'};
 const loc=s=>S.lang!=='ru'||!s?s:String(s).replace(/ ot kuchi/g,' л.с.').replace(/(\d+) yil yoki/g,(_,n)=>`${n} ${yrRu(n)} или`).replace(/ km\b/g,' км');
-const M=()=>MODELS[S.m]||MODELS[0];
+const colName=v=>v?(S.lang==='ru'?v[1]:v[0]):'';
 
 function phones(){const g={};for(const x of MODELS){const b=x.n.split(' ')[0];(g[x.t]=g[x.t]||[]);if(!g[x.t].includes(b))g[x.t].push(b)}
  const e=Object.entries(g);$('phones').innerHTML=e.map(([t,bs])=>`<span>${esc(bs.join(', '))}:<a href="${esc(tl(t))}">${esc(t)}</a></span>`).join('');
  $('footTel').textContent=e.map(([t,bs])=>bs.join(', ')+': '+t).join(' · ')}
 
-function i18n(){const l=L();document.documentElement.lang=S.lang;document.querySelectorAll('[data-i]').forEach(e=>{const v=l[e.dataset.i];if(typeof v==='string')e.textContent=v});
+function i18n(){const l=L();document.documentElement.lang=S.lang;document.title=l.title;document.querySelectorAll('[data-i]').forEach(e=>{const v=l[e.dataset.i];if(typeof v==='string')e.textContent=v});
  document.querySelectorAll('[data-ph]').forEach(e=>e.placeholder=l[e.dataset.ph]);
- document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===S.lang));$('cur').textContent=l.cur;$('foot').textContent=l.foot;
+ document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===S.lang));$('cur').textContent=l.cur;$('foot').textContent=l.foot(ASOF);$('asof').textContent=l.asof(ASOF);
+ $('rateP').textContent=l.rateP(CFG.versiya||l.rateT);
  $('mdl').innerHTML=MODELS.map((x,i)=>`<option value="${i}">${esc(x.n)}</option>`).join('');$('mdl').value=S.m}
 
+let C={};
 function render(){
  const l=L(),m=M(),vs=m.v||[];if(!vs[S.c])S.c=0;
- const v=vs[S.c];const P=m.p;S.dp=Math.min(Math.max(+S.dp||0,0),90);
- const r=RATES[S.t]??RATES[36],dpS=P*S.dp/100,loan=P-dpS,mo=pay(loan,r,S.t),tot=mo*S.t,over=tot-loan;
- const has=v&&v[3];$('carImg').hidden=!has;$('ph').hidden=!!has;if(has)$('carImg').src=`img/${v[3]}.webp`;$('phT').textContent=l.noPh;$('carImg').alt=m.n+(v?' — '+(S.lang==='ru'?v[1]:v[0]):'');
- $('carName').textContent=m.n+(v?' - '+(S.lang==='ru'?v[1]:v[0]):'');$('carSq').innerHTML=v?`<i style="background:${esc(v[2])}"></i>`:'';$('carType').textContent=l.types[m.k]||'';
- $('cols').innerHTML=vs.length<2?'':vs.map((x,i)=>{const nm=esc(S.lang==='ru'?x[1]:x[0]);return `<button type="button" data-c="${i}" aria-pressed="${i===S.c}"><span class="th">${x[3]?`<img src="img/${esc(x[3])}.webp" alt="" loading="lazy">`:`<em>${esc(l.soon)}</em>`}</span><span class="lb">${nm}<i style="background:${esc(x[2])}"></i></span></button>`}).join('');
+ const v=vs[S.c];const P=m.p;S.dp=Math.min(Math.max(+S.dp||0,0),90);if(!F[S.t])S.t=TERMS.includes(36)?36:TERMS[0];
+ const R=rate(S.t,S.dp,S.k),r=R.r,ok=r!=null;
+ const dpS=P*S.dp/100,loan=P-dpS,mo=ok?pay(loan,r,S.t):0,tot=mo*S.t,over=tot-loan;
+ C={l,m,v,P,r,ok,dpS,loan,mo,tot,over,need:R.need};
+ const has=v&&v[3];$('carImg').hidden=!has;$('ph').hidden=!!has;if(has)$('carImg').src=`img/${v[3]}.webp`;$('phT').textContent=l.noPh;$('carImg').alt=m.n+(v?' — '+colName(v):'');
+ $('carName').textContent=m.n+(v?' - '+colName(v):'');$('carSq').innerHTML=v?`<i style="background:${esc(v[2])}"></i>`:'';
+ $('cols').innerHTML=vs.length<2?'':vs.map((x,i)=>`<button type="button" data-c="${i}" aria-pressed="${i===S.c}"><span class="th">${x[3]?`<img src="img/${esc(x[3])}.webp" alt="" loading="lazy">`:`<em>${esc(l.soon)}</em>`}</span><span class="lb">${esc(colName(x))}<i style="background:${esc(x[2])}"></i></span></button>`).join('');
  $('price').textContent=num(P)+' '+l.cur;$('spec').textContent=loc(m.s||'');$('war').textContent=m.w?l.war+': '+loc(m.w):'';
  $('dpBtns').innerHTML=DPS.map(d=>`<button type="button" data-dp="${d}" aria-pressed="${Math.abs(S.dp-d)<.01}">${d}%</button>`).join('');
  if(document.activeElement!==$('dpPct'))$('dpPct').value=+S.dp.toFixed(2);
  if(document.activeElement!==$('dpSum'))$('dpSum').value=num(dpS);
- $('terms').innerHTML=TERMS.map(t=>`<button type="button" data-t="${t}" aria-pressed="${t===S.t}">${t}<small>${String(RATES[t]).replace('.',',')}%</small></button>`).join('');
- $('mo').textContent=num(mo);$('mbarV').textContent=num(mo)+' '+l.cur;$('rchip').textContent=`${l.yr} · ${String(r).replace('.',',')}%`;
- const vals=[num(P),`${num(dpS)} (${Math.round(S.dp)}%)`,num(loan),`${S.t} ${l.mo}`,String(r).replace('.',',')+'%',num(tot),num(over),num(tot+dpS)];
+ $('incs').innerHTML=l.incs.map((x,i)=>`<button type="button" data-k="${i}" aria-pressed="${i===S.k}">${esc(x)}</button>`).join('');
+ $('terms').innerHTML=TERMS.map(t=>{const q=rate(t,S.dp,S.k).r;return `<button type="button" data-t="${t}" aria-pressed="${t===S.t}" class="${q==null?'na':''}">${t}<small>${q==null?'—':f1(q)+'%'}</small></button>`}).join('');
+ const dash='—';
+ $('mo').textContent=ok?num(mo):dash;$('mbarV').textContent=ok?num(mo)+' '+l.cur:dash;
+ $('rchip').textContent=`${l.incs[S.k]} · ${ok?f1(r)+'%':dash}`;
+ $('na').hidden=ok;$('na').textContent=ok?'':l.naMsg(R.need);
+ const vals=[num(P),`${num(dpS)} (${Math.round(S.dp)}%)`,num(loan),`${S.t} ${l.mo}`,ok?f1(r)+'%':dash,ok?num(tot):dash,ok?num(over):dash,ok?num(tot+dpS):dash];
  $('dl').innerHTML=l.rows.map((k,i)=>`<div class="${i===7?'hl':''}"><dt>${k}</dt><dd>${vals[i]}</dd></div>`).join('');
  $('callA').textContent=m.t;$('callA').href=tl(m.t);
- $('allP').textContent=l.allP(Math.round(S.dp),S.t,String(r).replace('.',','));
- $('allT').innerHTML=`<thead><tr>${l.th.map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>`+MODELS.map((x,i)=>{const d=x.p*S.dp/100,ln=x.p-d,p=pay(ln,r,S.t);return `<tr data-m="${i}" class="${i===S.m?'on':''}"><td>${esc(x.n)}<small class="mp">${num(x.p)} ${l.cur}</small></td><td>${num(x.p)}</td><td>${num(d)}</td><td>${num(p)}</td><td>${num(p*S.t-ln)}</td></tr>`}).join('')+'</tbody>';
- $('rateT').innerHTML=`<thead><tr>${l.rth.map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>`+TERMS.map(t=>{const p=pay(loan,RATES[t],t);return `<tr class="${t===S.t?'on':''}"><td>${t} ${l.mo}</td><td>${String(RATES[t]).replace('.',',')}%</td><td>${num(p)}</td><td>${num(p*t-loan)}</td></tr>`}).join('')+'</tbody>';
- render.text=[`${m.n}${v?' · '+(S.lang==='ru'?v[1]:v[0]):''}`,`${l.rows[0]}: ${num(P)} ${l.cur}`,`${l.rows[1]}: ${num(dpS)} ${l.cur} (${Math.round(S.dp)}%)`,`${l.rows[3]}: ${S.t} ${l.mo}`,`${l.rows[4]}: ${String(r).replace('.',',')}%`,`${l.monthly}: ${num(mo)} ${l.cur}`,`${l.rows[6]}: ${num(over)} ${l.cur}`,`${l.rows[7]}: ${num(tot+dpS)} ${l.cur}`,'',S.mn?`${l.mgr}: ${S.mn}`:'',S.mp?`${l.mtel}: ${S.mp}`:'',`${l.callL}: ${m.t}`].filter((x,i,a)=>x!==''||(a[i-1]&&a[i-1]!=='')).join('\n').trim();
+ $('mgrc').hidden=!(S.mn.trim()||S.mp.trim());$('mgrN').textContent=S.mn;$('mgrP').textContent=S.mp;$('mgrP').href=tl(S.mp);
+ ['pdf','share','copy'].forEach(id=>$(id).disabled=!ok);
+ $('allP').textContent=l.allP(Math.round(S.dp),S.t,ok?f1(r)+'%':dash);
+ $('allT').innerHTML=`<thead><tr>${l.th.map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>`+MODELS.map((x,i)=>{const d=x.p*S.dp/100,ln=x.p-d,p=ok?pay(ln,r,S.t):0;return `<tr data-m="${i}" class="${i===S.m?'on':''}"><td>${esc(x.n)}<small class="mp">${num(x.p)} ${l.cur}</small></td><td>${num(x.p)}</td><td>${num(d)}</td><td>${ok?num(p):dash}</td><td>${ok?num(p*S.t-ln):dash}</td></tr>`}).join('')+'</tbody>';
+ $('rateT').innerHTML=`<thead><tr>${[...l.rth,...l.incs].map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>`+TERMS.map(t=>{const tiers=Object.keys(F[t]).map(Number).sort((a,b)=>a-b);return tiers.map((d,j)=>{const on=t===S.t&&d===R.tier;return `<tr class="${j===0?'g':''} ${on?'on':''}"><td>${j===0?`${t} ${l.mo}`:''}</td><td>${l.from==='от'?'от ':''}${d}%${l.from==='dan'?' dan':''}</td>${F[t][d].map((q,k)=>`<td class="${on&&k===S.k?'cur':''} ${k!==S.k?'dim':''}">${q==null?'—':f1(q)+'%'}</td>`).join('')}</tr>`}).join('')}).join('')+'</tbody>';
  save();H?.snapshot(()=>S);
 }
 
+function clientText(){const {l,m,v,P,r,dpS,mo,over,tot}=C;
+ return [`${m.n}${v?' · '+colName(v):''}`,`${l.rows[0]}: ${num(P)} ${l.cur}`,`${l.rows[1]}: ${num(dpS)} ${l.cur} (${Math.round(S.dp)}%)`,`${l.rows[3]}: ${S.t} ${l.mo}`,`${l.inc}: ${l.incs[S.k]}`,`${l.rows[4]}: ${f1(r)}%`,`${l.monthly}: ${num(mo)} ${l.cur}`,`${l.rows[6]}: ${num(over)} ${l.cur}`,`${l.rows[7]}: ${num(tot+dpS)} ${l.cur}`,'',
+  S.mn.trim()?`${l.mgr}: ${S.mn.trim()}`:'',S.mp.trim()?`${l.mtel}: ${S.mp.trim()}`:'',`${l.callL}: ${m.t}`,'',l.disc].filter((x,i,a)=>x!==''||(a[i-1]&&a[i-1]!=='')).join('\n').trim()}
+
+// ---------- PDF (kutubxonasiz: sahifa rasm sifatida chiziladi) ----------
+function loadImg(src){return new Promise(res=>{if(!src)return res(null);const i=new Image();i.onload=()=>res(i);i.onerror=()=>res(null);i.src=src})}
+async function drawPage(){const {l,m,v,P,r,dpS,loan,mo,tot,over}=C;
+ try{await Promise.all(['900 40px Montserrat','800 40px Montserrat','600 40px Montserrat','500 40px Montserrat'].map(f=>document.fonts.load(f)))}catch(e){}
+ const W=1240,Hh=1754,c=document.createElement('canvas');c.width=W;c.height=Hh;const x=c.getContext('2d');
+ const fnt=(w,s)=>x.font=`${w} ${s}px Montserrat, Arial, sans-serif`;
+ const G='#05211a',MI='#3fbf8a',SO='#5d7469',IN='#10201a';
+ x.fillStyle='#fff';x.fillRect(0,0,W,Hh);
+ x.fillStyle=G;x.fillRect(0,0,W,190);
+ fnt(900,46);x.fillStyle='#7fe3b8';x.textBaseline='middle';x.fillText('AVTOKREDIT',80,95);
+ fnt(600,22);x.fillStyle='#cfe3da';x.textAlign='right';x.fillText(new Date().toLocaleDateString('ru-RU'),W-80,80);fnt(500,20);x.fillStyle='#9dbdaf';x.fillText(CFG.versiya||'',W-80,112);x.textAlign='left';
+ fnt(800,50);x.fillStyle=IN;x.fillText(l.pdfT,80,270);
+ const rr=(X,Y,w,h,q,col)=>{x.fillStyle=col;x.beginPath();x.roundRect?x.roundRect(X,Y,w,h,q):x.rect(X,Y,w,h);x.fill()};
+ rr(80,320,W-160,380,28,'#e3e9e6');rr(82,322,W-164,376,26,'#fff');
+ const img=await loadImg(v&&v[3]?`img/${v[3]}.webp`:'');
+ if(img){const bw=W-240,bh=340,s=Math.min(bw/img.width,bh/img.height),iw=img.width*s,ih=img.height*s;x.drawImage(img,(W-iw)/2,320+(380-ih)/2,iw,ih)}
+ fnt(700,34);x.fillStyle=IN;x.fillText((m.n+(v?' — '+colName(v):'')).toUpperCase(),80,755);
+ rr(80,795,W-160,170,28,'#e3f8ef');
+ fnt(700,24);x.fillStyle=SO;x.fillText(l.monthly.toUpperCase(),120,840);
+ fnt(900,76);x.fillStyle=G;const mt=num(mo);x.fillText(mt,120,910);const mw=x.measureText(mt).width;fnt(700,30);x.fillStyle=SO;x.fillText(l.cur,130+mw,917);
+ fnt(700,24);x.textAlign='right';x.fillStyle=G;x.fillText(`${l.incs[S.k]} · ${f1(r)}%`,W-120,840);x.textAlign='left';
+ const rows=[[l.rows[0],num(P)+' '+l.cur],[l.rows[1],`${num(dpS)} ${l.cur} (${Math.round(S.dp)}%)`],[l.rows[2],num(loan)+' '+l.cur],[l.rows[3],`${S.t} ${l.mo}`],[l.inc,l.incs[S.k]],[l.rows[4],f1(r)+'%'],[l.rows[5],num(tot)+' '+l.cur],[l.rows[6],num(over)+' '+l.cur],[l.rows[7],num(tot+dpS)+' '+l.cur]];
+ let y=1025;rows.forEach(([a,b],i)=>{x.fillStyle='#e3e9e6';x.fillRect(80,y-26,W-160,2);fnt(500,26);x.fillStyle=SO;x.fillText(a,80,y+6);fnt(i===8?800:700,27);x.fillStyle=i===8?'#178a5c':IN;x.textAlign='right';x.fillText(b,W-80,y+6);x.textAlign='left';y+=51});
+ y+=20;rr(80,y,W-160,130,24,G);
+ fnt(500,22);x.fillStyle='#9dbdaf';x.fillText(S.mn.trim()?l.mgrCard:l.callL,120,y+42);
+ fnt(800,32);x.fillStyle='#fff';x.fillText(S.mn.trim()||l.dealer,120,y+88);
+ fnt(900,32);x.fillStyle='#7fe3b8';x.textAlign='right';x.fillText(S.mp.trim()||m.t,W-120,y+68);x.textAlign='left';
+ if(S.mp.trim()){fnt(500,20);x.fillStyle='#9dbdaf';x.textAlign='right';x.fillText(`${l.dealer}: ${m.t}`,W-120,y+104);x.textAlign='left'}
+ fnt(500,20);x.fillStyle=SO;x.fillText(l.disc,80,Hh-70);x.fillText(l.foot(ASOF),80,Hh-40);
+ return c}
+function pdfFromJpeg(jpg,w,h){const pw=595.28,ph=841.89,enc=new TextEncoder(),parts=[],offs=[];let len=0;
+ const push=b=>{if(typeof b==='string')b=enc.encode(b);parts.push(b);len+=b.length};
+ const obj=(n,s)=>{offs[n]=len;push(s)};
+ push('%PDF-1.4\n');
+ obj(1,'1 0 obj<</Type/Catalog/Pages 2 0 R>>endobj\n');
+ obj(2,'2 0 obj<</Type/Pages/Kids[3 0 R]/Count 1>>endobj\n');
+ obj(3,`3 0 obj<</Type/Page/Parent 2 0 R/MediaBox[0 0 ${pw} ${ph}]/Resources<</XObject<</Im0 4 0 R>>>>/Contents 5 0 R>>endobj\n`);
+ obj(4,`4 0 obj<</Type/XObject/Subtype/Image/Width ${w}/Height ${h}/ColorSpace/DeviceRGB/BitsPerComponent 8/Filter/DCTDecode/Length ${jpg.length}>>stream\n`);push(jpg);push('\nendstream endobj\n');
+ const cs=`q ${pw} 0 0 ${ph} 0 0 cm /Im0 Do Q`;obj(5,`5 0 obj<</Length ${cs.length}>>stream\n${cs}\nendstream endobj\n`);
+ const xr=len;let t='xref\n0 6\n0000000000 65535 f \n';for(let i=1;i<=5;i++)t+=String(offs[i]).padStart(10,'0')+' 00000 n \n';
+ push(t+`trailer<</Size 6/Root 1 0 R>>\nstartxref\n${xr}\n%%EOF\n`);return new Blob(parts,{type:'application/pdf'})}
+async function makePdf(){const c=await drawPage();const b=await new Promise(r=>c.toBlob(r,'image/jpeg',.9));
+ const name=('Kredit '+C.m.n+(C.v?' '+colName(C.v):'')).replace(/[^\p{L}\d]+/gu,'-').replace(/^-|-$/g,'')+'.pdf';
+ return new File([pdfFromJpeg(new Uint8Array(await b.arrayBuffer()),c.width,c.height)],name,{type:'application/pdf'})}
+function download(file){const u=URL.createObjectURL(file),a=document.createElement('a');a.href=u;a.download=file.name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000)}
+
+let stT;const status=(t,w)=>{const e=$('st');e.textContent=t;e.classList.toggle('w',!!w);clearTimeout(stT);stT=setTimeout(()=>{e.textContent='';e.classList.remove('w')},w?5000:2500)};
+const miss=()=>!S.mn.trim()||!S.mp.trim();
+const done=okMsg=>{if(miss()){status(L().noMgr,true);if(!S.mn.trim())$('mname').focus()}else status(okMsg)};
+
 function start(d){if(d&&typeof d==='object'&&'m' in d)Object.assign(S,d);
- if(!MODELS[S.m])S.m=0;if(!RATES[S.t])S.t=36;
+ if(!MODELS[S.m])S.m=0;if(!F[S.t])S.t=TERMS.includes(36)?36:TERMS[0];if(![0,1,2].includes(S.k))S.k=1;
  $('mname').value=S.mn||'';$('mtel').value=S.mp||'';phones();i18n();render()}
 
 const firstC=()=>Math.max(0,(M().v||[]).findIndex(v=>v[3]));
 $('mdl').addEventListener('change',e=>{S.m=+e.target.value;S.c=firstC();render()});
 $('cols').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(b){S.c=+b.dataset.c;render()}});
 $('dpBtns').addEventListener('click',e=>{const b=e.target.closest('[data-dp]');if(b){S.dp=+b.dataset.dp;render()}});
+$('incs').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(b){S.k=+b.dataset.k;render()}});
 $('terms').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(b){S.t=+b.dataset.t;render()}});
 $('dpPct').addEventListener('input',e=>{const v=parseFloat(e.target.value.replace(',','.'));if(!isNaN(v)){S.dp=v;render()}});
 $('dpSum').addEventListener('input',e=>{const v=+e.target.value.replace(/\D/g,'');S.dp=Math.min(90,v/M().p*100);render();});
@@ -258,8 +348,11 @@ $('mname').addEventListener('input',e=>{S.mn=e.target.value;render()});
 $('mtel').addEventListener('input',e=>{S.mp=e.target.value;render()});
 $('allT').addEventListener('click',e=>{const r=e.target.closest('[data-m]');if(r){S.m=+r.dataset.m;S.c=firstC();$('mdl').value=S.m;render();scrollTo({top:0,behavior:'smooth'})}});
 document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>{S.lang=b.dataset.lang;clearTimeout(stT);$('st').textContent='';$('st').classList.remove('w');i18n();render()});
-let stT;const status=(t,w)=>{const e=$('st');e.textContent=t;e.classList.toggle('w',!!w);clearTimeout(stT);stT=setTimeout(()=>{e.textContent='';e.classList.remove('w')},w?4000:2200)};
-$('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(render.text);const miss=!S.mn.trim()||!S.mp.trim();status(miss?L().noMgr:L().copied,miss);if(miss&&!S.mn.trim())$('mname').focus()}catch(e){status(L().copyFail,true)}});
+$('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(clientText());done(L().copied)}catch(e){status(L().copyFail,true)}});
+$('pdf').addEventListener('click',async()=>{try{download(await makePdf());done(L().pdfOk)}catch(e){console.error(e);status(L().pdfErr,true)}});
+$('share').addEventListener('click',async()=>{let f;try{f=await makePdf()}catch(e){console.error(e);return status(L().pdfErr,true)}
+ if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],title:L().pdfT,text:clientText()});done(L().shared)}catch(e){if(e.name!=='AbortError')status(L().pdfErr,true)}}
+ else{download(f);status(L().noShare,true)}});
 
 $('mbar').addEventListener('click',()=>document.querySelector('.res').scrollIntoView({behavior:'smooth'}));
 if('IntersectionObserver' in window)new IntersectionObserver(es=>{for(const e of es)$('mbar').classList.toggle('off',e.isIntersecting)},{threshold:.15}).observe(document.querySelector('.res'));
