@@ -34,7 +34,8 @@ nav{border-bottom:1px solid var(--line);background:#05211acc;position:sticky;top
 nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:14px 20px;min-height:68px;flex-wrap:wrap;padding-block:8px}
 .logo{font-family:var(--disp);font-weight:800;font-size:19px;letter-spacing:.04em;color:var(--ink)}.logo span{color:var(--mint)}
 .marks{display:flex;align-items:center;gap:16px;padding:0 4px}
-.marks img{height:20px;width:auto;opacity:.95}.marks i{width:1px;height:18px;background:var(--line2)}
+.marks img{height:20px;width:auto;opacity:.95}
+nav .marks img{height:30px;padding:5px 9px;border-radius:9px;background:linear-gradient(180deg,#fff,#e9eeec);opacity:1}.marks i{width:1px;height:18px;background:var(--line2)}
 .phones{display:flex;gap:4px 18px;flex-wrap:wrap;font-size:13px;color:var(--soft);margin-inline-start:auto}
 .phones a{color:var(--ink);font-weight:700;text-decoration:none;margin-inline-start:6px}.phones a:hover{color:var(--mint)}
 .lang{display:flex;gap:4px;border:1px solid var(--line2);border-radius:999px;padding:4px}
@@ -278,7 +279,7 @@ const L=()=>T[S.lang];
 const M=()=>MODELS[S.m]||MODELS[0];
 const yrRu=n=>{n=+n;const a=n%10,b=n%100;return a===1&&b!==11?'год':a>=2&&a<=4&&(b<12||b>14)?'года':'лет'};
 const loc=s=>S.lang!=='ru'||!s?s:String(s).replace(/ ot kuchi/g,' л.с.').replace(/(\d+) yil yoki/g,(_,n)=>`${n} ${yrRu(n)} или`).replace(/ km\b/g,' км');
-const BR={Kaiyi:'kaiyi',FAW:'faw',Wuling:'wuling'};const BC={Kaiyi:'#af1d37',FAW:'#004e8d',Wuling:'#e40a12'};const brandOf=x=>x.n.split(' ')[0];const BRANDS=[...new Set(MODELS.map(brandOf))];
+const BR={Kaiyi:'kaiyi',FAW:'faw',Wuling:'wuling'};const BC={Kaiyi:'#af1d37',FAW:'#004e8d',Wuling:'#1b306e'};const brandOf=x=>x.n.split(' ')[0];const BRANDS=[...new Set(MODELS.map(brandOf))];
 const colName=v=>v?(S.lang==='ru'?v[1]:v[0]):'';
 
 function phones(){const g={};for(const x of MODELS){const b=x.n.split(' ')[0];(g[x.t]=g[x.t]||[]);if(!g[x.t].includes(b))g[x.t].push(b)}
