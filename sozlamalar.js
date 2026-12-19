@@ -9,6 +9,10 @@ window.SOZLAMALAR = {
   // Narxlar qaysi sanaga to'g'ri ekani
   narxSanasi: "17.12.2026",
 
+  // Saytda qaysi ustundagi foiz ishlatiladi:
+  //   0 = Ish haqi loyihasida, 1 = Rasmiy daromadli, 2 = Rasmiy daromadsiz
+  daromadTuri: 1,
+
   // Yillik foizlar.
   //   muddat (oy): { boshlang'ich badal (shu % dan boshlab): [Ish haqi loyihasida, Rasmiy daromadli, Rasmiy daromadsiz] }
   //   null — bu shartda kredit berilmaydi (jadvaldagi "-").

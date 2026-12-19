@@ -107,9 +107,6 @@ select option{background:#0a2d22}
       <div class="fld"><label for="dpSum" data-i="dpSum">To'lov, so'm</label><input id="dpSum" inputmode="numeric" autocomplete="off"></div>
     </div>
 
-    <h2 class="lab" data-i="inc">Daromad turi</h2>
-    <div class="btns i" id="incs"></div>
-
     <h2 class="lab" data-i="term">Muddat, oy</h2>
     <div class="btns t" id="terms"></div>
     <p class="hint" data-i="termHint">Har bir muddat ostida tanlangan shartlardagi yillik foiz.</p>
@@ -179,7 +176,9 @@ tr.on td{background:#7fe3b81f;color:var(--mint);font-weight:800}
 td small{display:block;font-size:12px;color:var(--soft);font-weight:500}
 .rt tbody tr{cursor:default}
 td .mp{display:none}
-@media(max-width:600px){#allT th:nth-child(2),#allT td:nth-child(2),#allT th:nth-child(3),#allT td:nth-child(3){display:none}td .mp{display:block}table{font-size:14px}th,td{padding:11px 6px}th{white-space:normal;font-size:11px;letter-spacing:.03em;vertical-align:bottom}td{font-size:13.5px}}
+.tm{display:flex;align-items:center;gap:12px}.tm img{width:76px;height:46px;object-fit:contain;background:#fff;border-radius:8px;padding:3px;flex:none}
+@media(max-width:600px){.tm{gap:8px}.tm img{width:56px;height:36px}}
+@media(max-width:600px){#allT th:nth-child(2),#allT td:nth-child(2),#allT th:nth-child(3),#allT td:nth-child(3),#allT th:nth-child(5),#allT td:nth-child(5){display:none}td .mp{display:block}table{font-size:14px}th,td{padding:11px 6px}th{white-space:normal;font-size:11px;letter-spacing:.03em;vertical-align:bottom}td{font-size:13.5px}}
 @media(max-width:900px){.mbar span{font-size:14px;line-height:1.2}.mbar b{white-space:nowrap;font-size:18px}}
 footer{margin:34px 0 0;border-top:1px solid var(--line);padding:22px 0 30px;color:var(--soft);font-size:14px}
 footer .wrap{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
@@ -206,6 +205,7 @@ const MODELS=[{"n": "Kaiyi X7 1.5 Turbo", "p": 274000000, "s": "1.5 Turbo, 156 o
 const CFG=window.SOZLAMALAR||{versiya:'',narxSanasi:'',foizlar:{36:{30:[23.9,23.9,23.9]}}};
 const ASOF=CFG.narxSanasi;
 const F=CFG.foizlar;
+const K=[0,1,2].includes(CFG.daromadTuri)?CFG.daromadTuri:1; // qaysi ustun foizi ishlatiladi
 const TERMS=Object.keys(F).map(Number).sort((a,b)=>a-b);
 const DPS=[20,30,40,50,60,70];
 // Foizni topish: muddat t, boshlang'ich to'lov dp (%), daromad turi k (0,1,2)
@@ -216,9 +216,9 @@ function rate(t,dp,k){const row=F[t]||{};const tiers=Object.keys(row).map(Number
  const need=tiers.find(x=>x>(tier??-1)&&row[x][k]!=null);return{r:null,tier,need}}
 const f1=r=>String(r).replace('.',',');
 const T={
-uz:{chip:"Avtokredit",title:"Kredit kalkulyatori",asof:d=>`Narxlar ${d} holatiga`,model:"Model",price:"Narxi",down:"Boshlang'ich to'lov",dpPct:"To'lov, %",dpSum:"To'lov, so'm",inc:"Daromad turi",incs:["Ish haqi loyihasida","Rasmiy daromadli","Rasmiy daromadsiz"],term:"Muddat, oy",termHint:"Har bir muddat ostida tanlangan shartlardagi yillik foiz.",mgr:"Menejer",mname:"Ism familiya",mtel:"Telefon",phName:"Masalan, Aziz Karimov",mgrHint:"Bir marta yozing: shu qurilmada saqlanadi, PDF va mijozga yuboriladigan matnda chiqadi.",mgrCard:"Sizning menejeringiz",monthly:"Oylik to'lov",callL:"Savollar bo'lsa qo'ng'iroq qiling",pdf:"PDF yuklab olish",share:"PDF ni mijozga yuborish",copy:"Mijoz uchun matnni nusxalash",copied:"Matn nusxalandi",copyFail:"Nusxalab bo'lmadi",noMgr:"Tayyor, lekin menejer ismi va telefoni yozilmagan",pdfOk:"PDF yuklab olindi",pdfErr:"PDF tayyorlab bo'lmadi",shared:"Yuborildi",noShare:"Bu brauzer to'g'ridan-to'g'ri yubora olmaydi: PDF yuklab olindi, uni Telegram orqali yuboring",naMsg:n=>n?`Bu shartda kredit berilmaydi: boshlang'ich to'lov kamida ${n}% bo'lishi kerak.`:"Bu shartda kredit berilmaydi: boshqa muddat yoki daromad turini tanlang.",disc:"Hisob-kitob taxminiy. Yakuniy shartlar bank bilan tuziladigan shartnomada belgilanadi.",allT:"Barcha modellar",allP:(d,t,r)=>`Tanlangan shart bilan: ${d}% · ${t} oy · ${r}. Qatorni bossangiz, model tanlanadi.`,rateT:"Foiz jadvali",rateP:v=>`${v}: muddat, boshlang'ich badal va daromad turi bo'yicha yillik foiz. Tanlangan shart belgilangan.`,cur:"so'm",mo:"oy",yr:"Yillik",war:"Kafolat",noPh:"Bu rangdagi rasm tez orada",soon:"Rasm tez orada",from:"dan",pdfT:"Kredit hisob-kitobi",dealer:"Avtosalon",
+uz:{chip:"Avtokredit",title:"Kredit kalkulyatori",asof:d=>`Narxlar ${d} holatiga`,model:"Model",price:"Narxi",down:"Boshlang'ich to'lov",dpPct:"To'lov, %",dpSum:"To'lov, so'm",inc:"Daromad turi",incs:["Ish haqi loyihasida","Rasmiy daromadli","Rasmiy daromadsiz"],term:"Muddat, oy",termHint:"Har bir muddat ostida tanlangan shartlardagi yillik foiz.",mgr:"Menejer",mname:"Ism familiya",mtel:"Telefon",phName:"Masalan, Aziz Karimov",mgrHint:"Bir marta yozing: shu qurilmada saqlanadi, PDF va mijozga yuboriladigan matnda chiqadi.",mgrCard:"Sizning menejeringiz",monthly:"Oylik to'lov",callL:"Savollar bo'lsa qo'ng'iroq qiling",pdf:"PDF yuklab olish",share:"PDF ni mijozga yuborish",copy:"Mijoz uchun matnni nusxalash",copied:"Matn nusxalandi",copyFail:"Nusxalab bo'lmadi",noMgr:"Tayyor, lekin menejer ismi va telefoni yozilmagan",pdfOk:"PDF yuklab olindi",pdfErr:"PDF tayyorlab bo'lmadi",shared:"Yuborildi",noShare:"Bu brauzer to'g'ridan-to'g'ri yubora olmaydi: PDF yuklab olindi, uni Telegram orqali yuboring",naMsg:n=>n?`Bu shartda kredit berilmaydi: boshlang'ich to'lov kamida ${n}% bo'lishi kerak.`:"Bu shartda kredit berilmaydi: boshqa muddatni tanlang.",disc:"Hisob-kitob taxminiy. Yakuniy shartlar bank bilan tuziladigan shartnomada belgilanadi.",allT:"Barcha modellar",allP:(d,t,r)=>`Tanlangan shart bilan: ${d}% · ${t} oy · ${r}. Qatorni bossangiz, model tanlanadi.`,rateT:"Foiz jadvali",rateP:v=>`${v}: muddat va boshlang'ich badal bo'yicha yillik foiz. Tanlangan shart belgilangan.`,cur:"so'm",mo:"oy",yr:"Yillik",war:"Kafolat",noPh:"Bu rangdagi rasm tez orada",soon:"Rasm tez orada",from:"dan",pdfT:"Kredit hisob-kitobi",dealer:"Avtosalon",
  rows:["Narxi","Boshlang'ich to'lov","Kredit summasi","Muddat","Yillik foiz","Kredit bo'yicha jami to'lov","Ortiqcha to'lov","Mashina uchun jami"],th:["Model","Narxi","Boshlang'ich","Oylik to'lov","Ortiqcha"],rth:["Muddat","Badal"],foot:d=>`Kaiyi · FAW · Wuling · Narxlar ${d} holatiga`},
-ru:{chip:"Автокредит",title:"Кредитный калькулятор",asof:d=>`Цены на ${d}`,model:"Модель",price:"Цена",down:"Первоначальный взнос",dpPct:"Взнос, %",dpSum:"Взнос, сум",inc:"Тип дохода",incs:["Зарплатный проект","С официальным доходом","Без официального дохода"],term:"Срок, мес.",termHint:"Под каждым сроком — годовая ставка при выбранных условиях.",mgr:"Менеджер",mname:"Имя и фамилия",mtel:"Телефон",phName:"Например, Азиз Каримов",mgrHint:"Заполните один раз: сохранится на этом устройстве и попадёт в PDF и текст для клиента.",mgrCard:"Ваш менеджер",monthly:"Ежемесячный платёж",callL:"Есть вопросы? Звоните",pdf:"Скачать PDF",share:"Отправить PDF клиенту",copy:"Скопировать текст для клиента",copied:"Текст скопирован",copyFail:"Не удалось скопировать",noMgr:"Готово, но имя и телефон менеджера не указаны",pdfOk:"PDF скачан",pdfErr:"Не удалось создать PDF",shared:"Отправлено",noShare:"Этот браузер не умеет отправлять файл напрямую: PDF скачан, отправьте его через Telegram",naMsg:n=>n?`Кредит на этих условиях не выдаётся: взнос должен быть не меньше ${n}%.`:"Кредит на этих условиях не выдаётся: выберите другой срок или тип дохода.",disc:"Расчёт приблизительный. Окончательные условия — в договоре с банком.",allT:"Все модели",allP:(d,t,r)=>`При выбранных условиях: ${d}% · ${t} мес. · ${r}. Нажмите на строку, чтобы выбрать модель.`,rateT:"Таблица ставок",rateP:v=>`${v}: годовая ставка по сроку, взносу и типу дохода. Выбранные условия отмечены.`,cur:"сум",mo:"мес.",yr:"Годовая",war:"Гарантия",noPh:"Фото этого цвета скоро",soon:"Фото скоро",from:"от",pdfT:"Расчёт автокредита",dealer:"Автосалон",
+ru:{chip:"Автокредит",title:"Кредитный калькулятор",asof:d=>`Цены на ${d}`,model:"Модель",price:"Цена",down:"Первоначальный взнос",dpPct:"Взнос, %",dpSum:"Взнос, сум",inc:"Тип дохода",incs:["Зарплатный проект","С официальным доходом","Без официального дохода"],term:"Срок, мес.",termHint:"Под каждым сроком — годовая ставка при выбранных условиях.",mgr:"Менеджер",mname:"Имя и фамилия",mtel:"Телефон",phName:"Например, Азиз Каримов",mgrHint:"Заполните один раз: сохранится на этом устройстве и попадёт в PDF и текст для клиента.",mgrCard:"Ваш менеджер",monthly:"Ежемесячный платёж",callL:"Есть вопросы? Звоните",pdf:"Скачать PDF",share:"Отправить PDF клиенту",copy:"Скопировать текст для клиента",copied:"Текст скопирован",copyFail:"Не удалось скопировать",noMgr:"Готово, но имя и телефон менеджера не указаны",pdfOk:"PDF скачан",pdfErr:"Не удалось создать PDF",shared:"Отправлено",noShare:"Этот браузер не умеет отправлять файл напрямую: PDF скачан, отправьте его через Telegram",naMsg:n=>n?`Кредит на этих условиях не выдаётся: взнос должен быть не меньше ${n}%.`:"Кредит на этих условиях не выдаётся: выберите другой срок.",disc:"Расчёт приблизительный. Окончательные условия — в договоре с банком.",allT:"Все модели",allP:(d,t,r)=>`При выбранных условиях: ${d}% · ${t} мес. · ${r}. Нажмите на строку, чтобы выбрать модель.`,rateT:"Таблица ставок",rateP:v=>`${v}: годовая ставка по сроку и взносу. Выбранные условия отмечены.`,cur:"сум",mo:"мес.",yr:"Годовая",war:"Гарантия",noPh:"Фото этого цвета скоро",soon:"Фото скоро",from:"от",pdfT:"Расчёт автокредита",dealer:"Автосалон",
  rows:["Цена","Первоначальный взнос","Сумма кредита","Срок","Годовая ставка","Всего выплат по кредиту","Переплата","Итого за автомобиль"],th:["Модель","Цена","Взнос","Платёж в месяц","Переплата"],rth:["Срок","Взнос"],foot:d=>`Kaiyi · FAW · Wuling · Цены на ${d}`}};
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -260,11 +260,10 @@ function render(){
  $('dpBtns').innerHTML=DPS.map(d=>`<button type="button" data-dp="${d}" aria-pressed="${Math.abs(S.dp-d)<.01}">${d}%</button>`).join('');
  if(document.activeElement!==$('dpPct'))$('dpPct').value=+S.dp.toFixed(2);
  if(document.activeElement!==$('dpSum'))$('dpSum').value=num(dpS);
- $('incs').innerHTML=l.incs.map((x,i)=>`<button type="button" data-k="${i}" aria-pressed="${i===S.k}">${esc(x)}</button>`).join('');
  $('terms').innerHTML=TERMS.map(t=>{const q=rate(t,S.dp,S.k).r;return `<button type="button" data-t="${t}" aria-pressed="${t===S.t}" class="${q==null?'na':''}">${t}<small>${q==null?'—':f1(q)+'%'}</small></button>`}).join('');
  const dash='—';
  $('mo').textContent=ok?num(mo):dash;$('mbarV').textContent=ok?num(mo)+' '+l.cur:dash;
- $('rchip').textContent=`${l.incs[S.k]} · ${ok?f1(r)+'%':dash}`;
+ $('rchip').textContent=`${l.yr} · ${ok?f1(r)+'%':dash}`;
  $('na').hidden=ok;$('na').textContent=ok?'':l.naMsg(R.need);
  const vals=[num(P),`${num(dpS)} (${Math.round(S.dp)}%)`,num(loan),`${S.t} ${l.mo}`,ok?f1(r)+'%':dash,ok?num(tot):dash,ok?num(over):dash,ok?num(tot+dpS):dash];
  $('dl').innerHTML=l.rows.map((k,i)=>`<div class="${i===7?'hl':''}"><dt>${k}</dt><dd>${vals[i]}</dd></div>`).join('');
@@ -272,13 +271,13 @@ function render(){
  $('mgrc').hidden=!(S.mn.trim()||S.mp.trim());$('mgrN').textContent=S.mn;$('mgrP').textContent=S.mp;$('mgrP').href=tl(S.mp);
  ['pdf','share','copy'].forEach(id=>$(id).disabled=!ok);
  $('allP').textContent=l.allP(Math.round(S.dp),S.t,ok?f1(r)+'%':dash);
- $('allT').innerHTML=`<thead><tr>${l.th.map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>`+MODELS.map((x,i)=>{const d=x.p*S.dp/100,ln=x.p-d,p=ok?pay(ln,r,S.t):0;return `<tr data-m="${i}" class="${i===S.m?'on':''}"><td>${esc(x.n)}<small class="mp">${num(x.p)} ${l.cur}</small></td><td>${num(x.p)}</td><td>${num(d)}</td><td>${ok?num(p):dash}</td><td>${ok?num(p*S.t-ln):dash}</td></tr>`}).join('')+'</tbody>';
- $('rateT').innerHTML=`<thead><tr>${[...l.rth,...l.incs].map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>`+TERMS.map(t=>{const tiers=Object.keys(F[t]).map(Number).sort((a,b)=>a-b);return tiers.map((d,j)=>{const on=t===S.t&&d===R.tier;return `<tr class="${j===0?'g':''} ${on?'on':''}"><td>${j===0?`${t} ${l.mo}`:''}</td><td>${l.from==='от'?'от ':''}${d}%${l.from==='dan'?' dan':''}</td>${F[t][d].map((q,k)=>`<td class="${on&&k===S.k?'cur':''} ${k!==S.k?'dim':''}">${q==null?'—':f1(q)+'%'}</td>`).join('')}</tr>`}).join('')}).join('')+'</tbody>';
+ $('allT').innerHTML=`<thead><tr>${l.th.map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>`+MODELS.map((x,i)=>{const d=x.p*S.dp/100,ln=x.p-d,p=ok?pay(ln,r,S.t):0;return `<tr data-m="${i}" class="${i===S.m?'on':''}"><td><span class="tm">${x.v[0]?`<img src="img/${esc(x.v[0][3])}.webp" alt="" loading="lazy">`:''}<span>${esc(x.n)}<small class="mp">${num(x.p)} ${l.cur}</small></span></span></td><td>${num(x.p)}</td><td>${num(d)}</td><td>${ok?num(p):dash}</td><td>${ok?num(p*S.t-ln):dash}</td></tr>`}).join('')+'</tbody>';
+ $('rateT').innerHTML=`<thead><tr>${[...l.rth,l.rows[4]].map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>`+TERMS.map(t=>{const tiers=Object.keys(F[t]).map(Number).sort((a,b)=>a-b).filter(d=>F[t][d][S.k]!=null);return tiers.map((d,j)=>{const on=t===S.t&&d===R.tier,q=F[t][d][S.k];return `<tr class="${j===0?'g':''} ${on?'on':''}"><td>${j===0?`${t} ${l.mo}`:''}</td><td>${l.from==='от'?'от ':''}${d}%${l.from==='dan'?' dan':''}</td><td>${f1(q)}%</td></tr>`}).join('')}).join('')+'</tbody>';
  save();H?.snapshot(()=>S);
 }
 
 function clientText(){const {l,m,v,P,r,dpS,mo,over,tot}=C;
- return [`${m.n}${v?' · '+colName(v):''}`,`${l.rows[0]}: ${num(P)} ${l.cur}`,`${l.rows[1]}: ${num(dpS)} ${l.cur} (${Math.round(S.dp)}%)`,`${l.rows[3]}: ${S.t} ${l.mo}`,`${l.inc}: ${l.incs[S.k]}`,`${l.rows[4]}: ${f1(r)}%`,`${l.monthly}: ${num(mo)} ${l.cur}`,`${l.rows[6]}: ${num(over)} ${l.cur}`,`${l.rows[7]}: ${num(tot+dpS)} ${l.cur}`,'',
+ return [`${m.n}${v?' · '+colName(v):''}`,`${l.rows[0]}: ${num(P)} ${l.cur}`,`${l.rows[1]}: ${num(dpS)} ${l.cur} (${Math.round(S.dp)}%)`,`${l.rows[3]}: ${S.t} ${l.mo}`,`${l.rows[4]}: ${f1(r)}%`,`${l.monthly}: ${num(mo)} ${l.cur}`,`${l.rows[6]}: ${num(over)} ${l.cur}`,`${l.rows[7]}: ${num(tot+dpS)} ${l.cur}`,'',
   S.mn.trim()?`${l.mgr}: ${S.mn.trim()}`:'',S.mp.trim()?`${l.mtel}: ${S.mp.trim()}`:'',`${l.callL}: ${m.t}`,'',l.disc].filter((x,i,a)=>x!==''||(a[i-1]&&a[i-1]!=='')).join('\n').trim()}
 
 // ---------- PDF (kutubxonasiz: sahifa rasm sifatida chiziladi) ----------
@@ -301,8 +300,8 @@ async function drawPage(){const {l,m,v,P,r,dpS,loan,mo,tot,over}=C;
  rr(80,795,W-160,170,28,'#e3f8ef');
  fnt(700,24);x.fillStyle=SO;x.fillText(l.monthly.toUpperCase(),120,840);
  fnt(900,76);x.fillStyle=G;const mt=num(mo);x.fillText(mt,120,910);const mw=x.measureText(mt).width;fnt(700,30);x.fillStyle=SO;x.fillText(l.cur,130+mw,917);
- fnt(700,24);x.textAlign='right';x.fillStyle=G;x.fillText(`${l.incs[S.k]} · ${f1(r)}%`,W-120,840);x.textAlign='left';
- const rows=[[l.rows[0],num(P)+' '+l.cur],[l.rows[1],`${num(dpS)} ${l.cur} (${Math.round(S.dp)}%)`],[l.rows[2],num(loan)+' '+l.cur],[l.rows[3],`${S.t} ${l.mo}`],[l.inc,l.incs[S.k]],[l.rows[4],f1(r)+'%'],[l.rows[5],num(tot)+' '+l.cur],[l.rows[6],num(over)+' '+l.cur],[l.rows[7],num(tot+dpS)+' '+l.cur]];
+ fnt(700,24);x.textAlign='right';x.fillStyle=G;x.fillText(`${l.yr} · ${f1(r)}%`,W-120,840);x.textAlign='left';
+ const rows=[[l.rows[0],num(P)+' '+l.cur],[l.rows[1],`${num(dpS)} ${l.cur} (${Math.round(S.dp)}%)`],[l.rows[2],num(loan)+' '+l.cur],[l.rows[3],`${S.t} ${l.mo}`],[l.rows[4],f1(r)+'%'],[l.rows[5],num(tot)+' '+l.cur],[l.rows[6],num(over)+' '+l.cur],[l.rows[7],num(tot+dpS)+' '+l.cur]];
  let y=1025;rows.forEach(([a,b],i)=>{x.fillStyle='#e3e9e6';x.fillRect(80,y-26,W-160,2);fnt(500,26);x.fillStyle=SO;x.fillText(a,80,y+6);fnt(i===8?800:700,27);x.fillStyle=i===8?'#178a5c':IN;x.textAlign='right';x.fillText(b,W-80,y+6);x.textAlign='left';y+=51});
  y+=20;rr(80,y,W-160,130,24,G);
  fnt(500,22);x.fillStyle='#9dbdaf';x.fillText(S.mn.trim()?l.mgrCard:l.callL,120,y+42);
@@ -332,14 +331,13 @@ const miss=()=>!S.mn.trim()||!S.mp.trim();
 const done=okMsg=>{if(miss()){status(L().noMgr,true);if(!S.mn.trim())$('mname').focus()}else status(okMsg)};
 
 function start(d){if(d&&typeof d==='object'&&'m' in d)Object.assign(S,d);
- if(!MODELS[S.m])S.m=0;if(!F[S.t])S.t=TERMS.includes(36)?36:TERMS[0];if(![0,1,2].includes(S.k))S.k=1;
+ if(!MODELS[S.m])S.m=0;if(!F[S.t])S.t=TERMS.includes(36)?36:TERMS[0];S.k=K;
  $('mname').value=S.mn||'';$('mtel').value=S.mp||'';phones();i18n();render()}
 
 const firstC=()=>Math.max(0,(M().v||[]).findIndex(v=>v[3]));
 $('mdl').addEventListener('change',e=>{S.m=+e.target.value;S.c=firstC();render()});
 $('cols').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(b){S.c=+b.dataset.c;render()}});
 $('dpBtns').addEventListener('click',e=>{const b=e.target.closest('[data-dp]');if(b){S.dp=+b.dataset.dp;render()}});
-$('incs').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(b){S.k=+b.dataset.k;render()}});
 $('terms').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(b){S.t=+b.dataset.t;render()}});
 $('dpPct').addEventListener('input',e=>{const v=parseFloat(e.target.value.replace(',','.'));if(!isNaN(v)){S.dp=v;render()}});
 $('dpSum').addEventListener('input',e=>{const v=+e.target.value.replace(/\D/g,'');S.dp=Math.min(90,v/M().p*100);render();});
